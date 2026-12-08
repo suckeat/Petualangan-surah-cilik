@@ -1,0 +1,1375 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Petualangan Surah Cilik</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a winding trail of ten surah "worlds". Each world is a five-stop trek
+   (learn, bridge, door, gate, seal) and the child's avatar walks the trail as stages are cleared.
+   One bright daytime look on purpose (kids' game); every color is set explicitly below. */
+:root{
+  --bg-solid:#E4F6FF;
+  --bg-grad:linear-gradient(180deg,#BFE8FB 0%,#E4F6FF 38%,#DFF4E4 100%);
+  --ink:#1B2A5B; --ink-soft:#52608F;
+  --card:#FFFFFF; --line:#CFE0F3;
+  --accent:#3D6BF0; --accent-deep:#2A49B0;
+  --sun:#FFC93C; --sun-deep:#D99A00; --sun-ink:#3B2A00;
+  --leaf:#2FB178; --leaf-deep:#1C7F55; --leaf-soft:#DDF6E8;
+  --coral:#F2564A; --coral-soft:#FFE4E1;
+  --lock:#AEBBD3;
+  --f-display:'Baloo 2','Trebuchet MS',system-ui,sans-serif;
+  --f-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-ar:'Scheherazade New','Amiri','Noto Naskh Arabic','Traditional Arabic',serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background-color:var(--bg-solid);background-image:var(--bg-grad);background-repeat:no-repeat;
+  color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:12px 48px;
+}
+#app{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px;min-width:0}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.45rem}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 4px 0 var(--line);min-width:0}
+.hint{color:var(--ink-soft);font-weight:700}
+.step{font-family:var(--f-display);font-weight:800;color:var(--accent);font-size:.95rem;letter-spacing:.03em}
+
+.btn{font-family:var(--f-display);font-weight:800;font-size:1.1rem;border:0;border-radius:16px;padding:11px 18px;background:var(--accent);color:#fff;box-shadow:0 5px 0 var(--accent-deep);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--accent-deep)}
+.btn.sun{background:var(--sun);color:var(--sun-ink);box-shadow:0 5px 0 var(--sun-deep)}
+.btn.sun:active{box-shadow:0 2px 0 var(--sun-deep)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.small{font-size:.95rem;padding:7px 12px;border-radius:12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.row>.btn{flex:1 1 140px}
+.link{background:none;border:0;color:var(--accent);font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 0;align-self:center}
+
+/* Welcome */
+.welcome{display:flex;flex-direction:column;gap:14px;text-align:center}
+.welcome .logo{font-size:3rem;line-height:1}
+.welcome label{font-weight:800;text-align:left}
+.welcome input{font:inherit;font-size:1.15rem;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);width:100%}
+.avatars{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.av{width:60px;height:60px;border-radius:18px;border:3px solid var(--line);background:#fff;font-size:2rem;cursor:pointer;line-height:1}
+.av.on{border-color:var(--accent);background:#E8EEFF}
+
+/* Home */
+.me{display:flex;gap:14px;align-items:center}
+.me .big{font-size:2.6rem;line-height:1;width:64px;height:64px;border-radius:20px;background:#FFF3C4;display:grid;place-items:center;flex:none}
+.me .info{min-width:0;flex:1}
+.me .lv{font-family:var(--f-display);font-weight:800;color:var(--accent)}
+.bar{height:14px;border-radius:9px;background:#E6EEF9;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),#6BD39F);border-radius:9px;transition:width .5s}
+.me .small{font-size:.9rem;color:var(--ink-soft);font-weight:700}
+.trail{display:flex;flex-direction:column;gap:12px;padding:4px 0}
+.node{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:22px;padding:10px 14px;box-shadow:0 4px 0 var(--line);cursor:pointer;margin-left:var(--off,0px);width:calc(100% - var(--off,0px));min-width:0}
+.node.cur{border-color:var(--sun);box-shadow:0 4px 0 var(--sun-deep);background:#FFFBEA}
+.node.lock{background:#F2F5FA;color:#6E7A98;cursor:default}
+.node.fin{border-color:#9ADBB9;box-shadow:0 4px 0 #9ADBB9}
+.badge{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:800;font-size:1.3rem}
+.node.cur .badge{background:var(--sun);color:var(--sun-ink);font-size:1.7rem;animation:bob 1.4s ease-in-out infinite}
+.node.fin .badge{background:var(--leaf)}
+.node.lock .badge{background:var(--lock)}
+.node .txt{min-width:0;flex:1}
+.node .nm{font-family:var(--f-display);font-weight:800;font-size:1.1rem;line-height:1.2}
+.node .meta{font-size:.82rem;color:var(--ink-soft);font-weight:700}
+.node.lock .meta{color:#6E7A98}
+.node .ar{font-family:var(--f-ar);font-size:1.5rem;line-height:1.5;direction:rtl}
+.node .st{flex:none;font-size:1.05rem;letter-spacing:.05em;color:var(--sun-deep);white-space:nowrap}
+.node .st .off{color:#D6DEEC}
+.parent-panel summary{font-family:var(--f-display);font-weight:800;cursor:pointer}
+.parent-panel .body{display:flex;flex-direction:column;gap:12px;margin-top:12px;font-size:.95rem}
+.parent-panel label{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.parent-panel input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px}
+.note{font-size:.85rem;color:var(--ink-soft)}
+
+/* Level */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hearts{font-size:1.5rem;letter-spacing:.1em}
+.scene{border-radius:24px;padding:14px 12px 10px;border:2px solid rgba(27,42,91,.15);background:linear-gradient(180deg,var(--c1),var(--c2));min-width:0}
+.scenery{display:flex;justify-content:space-between;font-size:1.5rem;padding:0 6px}
+.lvl-title{text-align:center;margin-top:2px}
+.lvl-title .ar{font-family:var(--f-ar);font-size:2.1rem;line-height:1.7;direction:rtl}
+.lvl-title .nm{font-family:var(--f-display);font-weight:800;font-size:1.35rem;line-height:1.1}
+.lvl-title .bm{font-size:.85rem;font-weight:800;color:var(--ink-soft)}
+.track{position:relative;height:100px;margin-top:6px}
+.track::before{content:"";position:absolute;left:8%;right:8%;top:56px;border-top:4px dashed rgba(27,42,91,.35)}
+.flag{position:absolute;top:41px;width:20%;transform:translateX(-50%);text-align:center;font-size:.68rem;font-weight:800;color:var(--ink-soft);line-height:1.2}
+.flag i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 3px;border-radius:50%;background:#fff;border:3px solid var(--ink-soft);font-style:normal;font-family:var(--f-display);font-size:.85rem;color:var(--ink-soft)}
+.flag.on i{background:var(--sun);border-color:var(--ink);color:var(--ink)}
+.flag.on{color:var(--ink)}
+.hero{position:absolute;top:0;font-size:2.1rem;line-height:1;transform:translateX(-50%);transition:left .7s cubic-bezier(.3,1.3,.5,1);z-index:2}
+.hero span{display:block;animation:bob 1.2s ease-in-out infinite}
+.stage{display:flex;flex-direction:column;gap:12px}
+.ayat{display:flex;flex-direction:column;gap:6px;background:#F5F9FF;border:2px solid var(--line);border-radius:18px;padding:14px 12px;position:relative}
+.ayat .no{position:absolute;top:8px;left:10px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:.9rem}
+.ar{font-family:var(--f-ar);direction:rtl;text-align:center;line-height:2.1;font-size:clamp(1.7rem,6.6vw,2.3rem)}
+.ayat .lat{text-align:center;font-weight:800;color:var(--accent-deep);font-size:1.05rem}
+.ayat .id{text-align:center;color:var(--ink-soft);font-weight:700}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:10px;height:10px;border-radius:50%;background:#D6E2F4}
+.dots i.on{background:var(--accent)}
+.all{display:flex;flex-direction:column;gap:10px}
+.all .ayat{padding-top:18px}
+
+.slots{display:flex;flex-direction:column;gap:8px}
+.slot{display:flex;align-items:center;gap:10px;border-radius:16px;padding:8px 12px;border:2px dashed var(--line);background:#F7FAFF;min-height:52px}
+.slot .no{flex:none;width:28px;height:28px;border-radius:50%;background:#D6E2F4;color:var(--ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:.9rem}
+.slot .ph{color:var(--ink-soft);font-weight:700;font-size:.9rem}
+.slot .ar{flex:1;font-size:clamp(1.3rem,5.4vw,1.7rem);line-height:1.9;min-width:0}
+.slot.next{border-color:var(--sun-deep);background:#FFFBEA}
+.slot.ok{border:2px solid #8FD7B2;background:var(--leaf-soft)}
+.slot.ok .no{background:var(--leaf);color:#fff}
+.tiles{display:flex;flex-direction:column;gap:10px}
+.tile{display:flex;flex-direction:column;gap:2px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px 12px;box-shadow:0 4px 0 var(--line);cursor:pointer;min-width:0}
+.tile .ar{font-size:clamp(1.3rem,5.4vw,1.7rem);line-height:1.9}
+.tile .lat{text-align:center;font-size:.85rem;font-weight:700;color:var(--ink-soft)}
+.tile:active{transform:translateY(2px)}
+
+.blank{display:inline-block;min-width:3.2em;border-bottom:4px dashed var(--sun-deep);color:transparent;margin:0 .15em;background:#FFF3C4;border-radius:8px}
+.fill{background:var(--leaf-soft);color:var(--leaf-deep);border-radius:8px;padding:0 .2em;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.opt{font-family:var(--f-ar);font-size:1.7rem;line-height:1.9;direction:rtl;padding:6px 10px;border-radius:16px;border:2px solid var(--line);background:#fff;box-shadow:0 4px 0 var(--line);cursor:pointer;min-width:0}
+.opt:active{transform:translateY(2px)}
+.opt.wrong,.opt[disabled]{background:var(--coral-soft);border-color:#F6B3AD;box-shadow:none;opacity:.7;cursor:not-allowed}
+.opt.right{background:var(--leaf-soft);border-color:#8FD7B2;opacity:1}
+.opts.long{grid-template-columns:1fr}
+.opts.long .opt{font-size:clamp(1.3rem,5.4vw,1.7rem);padding:8px 12px}
+.prev{background:#F5F9FF;border:2px solid var(--line);border-radius:18px;padding:8px 12px}
+.prev .lbl{font-weight:800;color:var(--accent);font-size:.9rem}
+.quote{font-weight:800;font-size:1.1rem;background:#FFF8D8;border-radius:14px;padding:10px 12px}
+
+.peeks{display:flex;flex-direction:column;gap:8px}
+.peek{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:6px 12px;cursor:pointer;text-align:left;min-width:0}
+.peek .no{flex:none;width:28px;height:28px;border-radius:50%;background:#D6E2F4;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:.9rem}
+.peek .ar{flex:1;min-width:0;filter:blur(9px);transition:filter .2s;font-size:clamp(1.3rem,5.4vw,1.7rem);line-height:1.9}
+.peek.show .ar{filter:none}
+.seal-box{display:flex;flex-direction:column;gap:10px;background:#FFF8D8;border:2px solid #F2DA85;border-radius:18px;padding:12px}
+.seal-box .parent{font-weight:700;font-size:.95rem}
+.seal{position:relative;overflow:hidden;border:0;border-radius:16px;padding:14px;background:#fff;color:var(--sun-ink);border:3px solid var(--sun-deep);font-family:var(--f-display);font-weight:800;font-size:1.15rem;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.seal .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--sun);border-radius:0;padding:0}
+.seal .lbl{position:relative}
+
+.done{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.done .big{font-size:3.4rem;line-height:1}
+.done .stars{font-size:2.6rem;color:var(--sun-deep);letter-spacing:.08em}
+.done .stars .off{color:#D6DEEC}
+.done .levelup{background:var(--leaf-soft);color:var(--leaf-deep);font-family:var(--f-display);font-weight:800;border-radius:14px;padding:8px 14px}
+.done .row{width:100%}
+.retry{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.retry .big{font-size:3rem}
+
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:min(92vw,440px);padding:10px 16px;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.ok{background:var(--leaf-deep)}
+.toast.bad{background:#B83A30}
+
+.shake{animation:shake .4s}
+.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:15}
+.confetti span{position:absolute;top:-40px;animation:fall 2.4s linear forwards}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+.sect{font-family:var(--f-display);font-weight:800;color:var(--ink-soft);font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:8px 0 0}
+.btn.wide{width:100%}
+</style>
+
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Data: 10 short surahs, ordered as a gentle climb ---------- */
+var SURAHS=[
+ {id:"fatihah",nama:"Al-Fatihah",arab:"الفاتحة",dunia:"Gerbang Pembuka",c1:"#CDEFD4",c2:"#9ED9A9",deco:"🌳🌼🌳🌼🌳",
+  ayat:[
+   {a:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",l:"Bismillahir rahmanir rahim",t:"Dengan nama Allah Yang Maha Pengasih, Maha Penyayang."},
+   {a:"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",l:"Alhamdu lillahi rabbil ’alamin",t:"Segala puji bagi Allah, Tuhan seluruh alam."},
+   {a:"الرَّحْمَٰنِ الرَّحِيمِ",l:"Ar-rahmanir rahim",t:"Yang Maha Pengasih, Maha Penyayang."},
+   {a:"مَالِكِ يَوْمِ الدِّينِ",l:"Maliki yaumid din",t:"Pemilik hari pembalasan."},
+   {a:"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",l:"Iyyaka na’budu wa iyyaka nasta’in",t:"Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan."},
+   {a:"اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",l:"Ihdinash shirathal mustaqim",t:"Tunjukilah kami jalan yang lurus."},
+   {a:"صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",l:"Shirathal ladzina an’amta ’alaihim ghairil maghdhubi ’alaihim wa ladh dhallin",t:"(Yaitu) jalan orang-orang yang Engkau beri nikmat, bukan jalan mereka yang dimurkai, dan bukan pula jalan mereka yang sesat."}
+  ]},
+ {id:"ikhlas",nama:"Al-Ikhlas",arab:"الإخلاص",dunia:"Bukit Cahaya",c1:"#FFF0B8",c2:"#FFD97A",deco:"⛰️☀️⛰️☀️⛰️",
+  ayat:[
+   {a:"قُلْ هُوَ اللَّهُ أَحَدٌ",l:"Qul huwallahu ahad",t:"Katakanlah, “Dialah Allah, Yang Maha Esa.”"},
+   {a:"اللَّهُ الصَّمَدُ",l:"Allahush shamad",t:"Allah tempat meminta segala sesuatu."},
+   {a:"لَمْ يَلِدْ وَلَمْ يُولَدْ",l:"Lam yalid wa lam yulad",t:"Dia tidak beranak dan tidak pula diperanakkan."},
+   {a:"وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",l:"Wa lam yakul lahu kufuwan ahad",t:"Dan tidak ada sesuatu pun yang setara dengan Dia."}
+  ]},
+ {id:"asr",nama:"Al-‘Asr",arab:"العصر",dunia:"Lembah Jam Pasir",c1:"#FFE0C7",c2:"#F8BF98",deco:"⏳🌵🏜️🌵⏳",
+  ayat:[
+   {a:"وَالْعَصْرِ",l:"Wal ’ashr",t:"Demi masa,"},
+   {a:"إِنَّ الْإِنسَانَ لَفِي خُسْرٍ",l:"Innal insana lafi khusr",t:"sungguh, manusia berada dalam kerugian,"},
+   {a:"إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",l:"Illal ladzina amanu wa ’amilush shalihati wa tawashaw bil haqqi wa tawashaw bish shabr",t:"kecuali orang-orang yang beriman dan mengerjakan kebajikan, serta saling menasihati untuk kebenaran dan saling menasihati untuk kesabaran."}
+  ]},
+ {id:"kautsar",nama:"Al-Kautsar",arab:"الكوثر",dunia:"Telaga Kautsar",c1:"#C9ECFF",c2:"#8CCBEF",deco:"🌴💧🌴💧🌴",
+  ayat:[
+   {a:"إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",l:"Inna a’thainakal kautsar",t:"Sungguh, Kami telah memberimu nikmat yang banyak."},
+   {a:"فَصَلِّ لِرَبِّكَ وَانْحَرْ",l:"Fashalli lirabbika wanhar",t:"Maka laksanakanlah salat karena Tuhanmu, dan berkurbanlah."},
+   {a:"إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",l:"Inna syani’aka huwal abtar",t:"Sungguh, orang yang membencimu dialah yang terputus."}
+  ]},
+ {id:"nasr",nama:"An-Nasr",arab:"النصر",dunia:"Pantai Fajar",c1:"#FFE1D6",c2:"#F8B8A4",deco:"🌅🏖️🌊🏖️🌅",
+  ayat:[
+   {a:"إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ",l:"Idza ja-a nashrullahi wal fath",t:"Apabila telah datang pertolongan Allah dan kemenangan,"},
+   {a:"وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا",l:"Wa ra-aitan nasa yadkhuluna fi dinillahi afwaja",t:"dan engkau melihat manusia berbondong-bondong masuk agama Allah,"},
+   {a:"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا",l:"Fasabbih bihamdi rabbika wastaghfirh, innahu kana tawwaba",t:"maka bertasbihlah dengan memuji Tuhanmu dan mohonlah ampun kepada-Nya. Sungguh, Dia Maha Penerima tobat."}
+  ]},
+ {id:"nas",nama:"An-Nas",arab:"الناس",dunia:"Hutan Lindung",c1:"#C9EAD0",c2:"#7CC794",deco:"🌲🦉🌲🦉🌲",
+  ayat:[
+   {a:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ",l:"Qul a’udzu birabbin nas",t:"Katakanlah, “Aku berlindung kepada Tuhannya manusia,"},
+   {a:"مَلِكِ النَّاسِ",l:"Malikin nas",t:"Raja manusia,"},
+   {a:"إِلَٰهِ النَّاسِ",l:"Ilahin nas",t:"sembahan manusia,"},
+   {a:"مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",l:"Min syarril waswasil khannas",t:"dari kejahatan (bisikan) setan yang bersembunyi,"},
+   {a:"الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ",l:"Alladzi yuwaswisu fi shudurin nas",t:"yang membisikkan (kejahatan) ke dalam dada manusia,"},
+   {a:"مِنَ الْجِنَّةِ وَالنَّاسِ",l:"Minal jinnati wan nas",t:"dari (golongan) jin dan manusia.”"}
+  ]},
+ {id:"falaq",nama:"Al-Falaq",arab:"الفلق",dunia:"Gunung Subuh",c1:"#D6D9FF",c2:"#A9AEEF",deco:"🏔️🌄🏔️🌄🏔️",
+  ayat:[
+   {a:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",l:"Qul a’udzu birabbil falaq",t:"Katakanlah, “Aku berlindung kepada Tuhan yang menguasai subuh (fajar),"},
+   {a:"مِن شَرِّ مَا خَلَقَ",l:"Min syarri ma khalaq",t:"dari kejahatan (makhluk yang) Dia ciptakan,"},
+   {a:"وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",l:"Wa min syarri ghasiqin idza waqab",t:"dan dari kejahatan malam apabila telah gelap gulita,"},
+   {a:"وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ",l:"Wa min syarrin naffatsati fil ’uqad",t:"dan dari kejahatan perempuan-perempuan penyihir yang meniup pada buhul-buhul (talinya),"},
+   {a:"وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",l:"Wa min syarri hasidin idza hasad",t:"dan dari kejahatan orang yang dengki apabila dia dengki.”"}
+  ]},
+ {id:"quraisy",nama:"Quraisy",arab:"قريش",dunia:"Jalur Kafilah",c1:"#FFE6B0",c2:"#F2C46A",deco:"🐪🌵🐪🌵🐪",
+  ayat:[
+   {a:"لِإِيلَافِ قُرَيْشٍ",l:"Li-ilafi quraisy",t:"Karena kebiasaan orang-orang Quraisy,"},
+   {a:"إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ",l:"Ilafihim rihlatasy syita-i wash shaif",t:"(yaitu) kebiasaan mereka bepergian pada musim dingin dan musim panas."},
+   {a:"فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ",l:"Falya’budu rabba hadzal bait",t:"Maka hendaklah mereka menyembah Tuhan pemilik rumah ini (Ka’bah),"},
+   {a:"الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ",l:"Alladzi ath’amahum min ju’in wa amanahum min khauf",t:"yang telah memberi makanan kepada mereka untuk menghilangkan lapar dan mengamankan mereka dari rasa takut."}
+  ]},
+ {id:"kafirun",nama:"Al-Kafirun",arab:"الكافرون",dunia:"Benteng Batu",c1:"#DDE3EE",c2:"#AEB9CE",deco:"🏰🛡️🏰🛡️🏰",
+  ayat:[
+   {a:"قُلْ يَا أَيُّهَا الْكَافِرُونَ",l:"Qul ya ayyuhal kafirun",t:"Katakanlah (Muhammad), “Wahai orang-orang kafir!"},
+   {a:"لَا أَعْبُدُ مَا تَعْبُدُونَ",l:"La a’budu ma ta’budun",t:"Aku tidak akan menyembah apa yang kamu sembah,"},
+   {a:"وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ",l:"Wa la antum ’abiduna ma a’bud",t:"dan kamu bukan penyembah apa yang aku sembah,"},
+   {a:"وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ",l:"Wa la ana ’abidum ma ’abattum",t:"dan aku tidak pernah menjadi penyembah apa yang kamu sembah,"},
+   {a:"وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ",l:"Wa la antum ’abiduna ma a’bud",t:"dan kamu tidak pernah (pula) menjadi penyembah apa yang aku sembah."},
+   {a:"لَكُمْ دِينُكُمْ وَلِيَ دِينِ",l:"Lakum dinukum wa liya din",t:"Untukmu agamamu, dan untukku agamaku.”"}
+  ]},
+ {id:"maun",nama:"Al-Ma’un",arab:"الماعون",dunia:"Taman Kebaikan",c1:"#FFD6EC",c2:"#F6A3D0",deco:"🌻🌷🌻🌷🌻",
+  ayat:[
+   {a:"أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ",l:"Ara-aitalladzi yukadzdzibu bid din",t:"Tahukah kamu (orang) yang mendustakan agama?"},
+   {a:"فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ",l:"Fadzalikal ladzi yadu’’ul yatim",t:"Maka itulah orang yang menghardik anak yatim,"},
+   {a:"وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ",l:"Wa la yahuddhu ’ala tha’amil miskin",t:"dan tidak mendorong memberi makan orang miskin."},
+   {a:"فَوَيْلٌ لِّلْمُصَلِّينَ",l:"Fawailul lilmushallin",t:"Maka celakalah orang yang salat,"},
+   {a:"الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ",l:"Alladzina hum ’an shalatihim sahun",t:"(yaitu) orang-orang yang lalai terhadap salatnya,"},
+   {a:"الَّذِينَ هُمْ يُرَاءُونَ",l:"Alladzina hum yura-un",t:"yang berbuat riya,"},
+   {a:"وَيَمْنَعُونَ الْمَاعُونَ",l:"Wa yamna’unal ma’un",t:"dan enggan (memberikan) bantuan."}
+  ]},
+ {id:"fil",nama:"Al-Fil",arab:"الفيل",dunia:"Lembah Gajah",c1:"#E9E2D2",c2:"#CDBF9F",deco:"🐘🌿🐘🌿🐘",
+  ayat:[
+   {a:"أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ",l:"Alam tara kaifa fa’ala rabbuka bi-ashhabil fil",t:"Tidakkah engkau (Muhammad) perhatikan bagaimana Tuhanmu telah bertindak terhadap pasukan bergajah?"},
+   {a:"أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ",l:"Alam yaj’al kaidahum fi tadhlil",t:"Bukankah Dia telah menjadikan tipu daya mereka itu sia-sia?"},
+   {a:"وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",l:"Wa arsala ’alaihim thairan ababil",t:"Dan Dia mengirimkan kepada mereka burung yang berbondong-bondong,"},
+   {a:"تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ",l:"Tarmihim bihijaratim min sijjil",t:"yang melempari mereka dengan batu dari tanah yang terbakar,"},
+   {a:"فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ",l:"Faja’alahum ka’ashfim ma’kul",t:"lalu Dia menjadikan mereka seperti daun-daun yang dimakan (ulat)."}
+  ]},
+ {id:"qadr",nama:"Al-Qadr",arab:"القدر",dunia:"Malam Berbintang",c1:"#D9D3F7",c2:"#A59CE4",deco:"🌙⭐🌙⭐🌙",
+  ayat:[
+   {a:"إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",l:"Inna anzalnahu fi lailatil qadr",t:"Sesungguhnya Kami telah menurunkannya (Al-Qur’an) pada malam kemuliaan."},
+   {a:"وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ",l:"Wa ma adraka ma lailatul qadr",t:"Dan tahukah kamu apakah malam kemuliaan itu?"},
+   {a:"لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",l:"Lailatul qadri khairum min alfi syahr",t:"Malam kemuliaan itu lebih baik daripada seribu bulan."},
+   {a:"تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ",l:"Tanazzalul malaikatu war ruhu fiha bi-idzni rabbihim min kulli amr",t:"Pada malam itu turun para malaikat dan Ruh (Jibril) dengan izin Tuhannya untuk mengatur semua urusan."},
+   {a:"سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ",l:"Salamun hiya hatta mathla’il fajr",t:"Sejahteralah (malam itu) sampai terbit fajar."}
+  ]},
+ {id:"tin",nama:"At-Tin",arab:"التين",dunia:"Kebun Zaitun",c1:"#E3EFC2",c2:"#B7D56E",deco:"🌳🌿🌳🌿🌳",
+  ayat:[
+   {a:"وَالتِّينِ وَالزَّيْتُونِ",l:"Wat tini waz zaitun",t:"Demi (buah) Tin dan (buah) Zaitun,"},
+   {a:"وَطُورِ سِينِينَ",l:"Wa thuri sinin",t:"demi gunung Sinai,"},
+   {a:"وَهَٰذَا الْبَلَدِ الْأَمِينِ",l:"Wa hadzal baladil amin",t:"dan demi negeri (Mekah) yang aman ini."},
+   {a:"لَقَدْ خَلَقْنَا الْإِنسَانَ فِي أَحْسَنِ تَقْوِيمٍ",l:"Laqad khalaqnal insana fi ahsani taqwim",t:"Sungguh, Kami telah menciptakan manusia dalam bentuk yang sebaik-baiknya,"},
+   {a:"ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ",l:"Tsumma radadnahu asfala safilin",t:"kemudian Kami kembalikan dia ke tempat yang serendah-rendahnya (neraka),"},
+   {a:"إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ",l:"Illal ladzina amanu wa ’amilush shalihati falahum ajrun ghairu mamnun",t:"kecuali orang-orang yang beriman dan mengerjakan kebajikan; maka mereka akan mendapat pahala yang tidak ada putus-putusnya."},
+   {a:"فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ",l:"Fama yukadzdzibuka ba’du bid din",t:"Maka apa yang menyebabkan engkau mendustakan hari pembalasan setelah (adanya keterangan) itu?"},
+   {a:"أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ",l:"Alaisallahu bi-ahkamil hakimin",t:"Bukankah Allah hakim yang paling adil?"}
+  ]}
+];
+var TIERS=[[0,"Calon Penjelajah"],[3,"Penjelajah Muda"],[7,"Pencari Bintang"],[11,"Pendaki Bukit"],[15,"Penyelam Mutiara"],[19,"Penjaga Oase"],[23,"Pelaut Gagah"],[27,"Pemburu Fajar"],[31,"Penjaga Gerbang"],[35,"Ksatria Cahaya"],[38,"Penghafal Juz 30"]];
+function titleFor(n){var t=TIERS[0][1];TIERS.forEach(function(x){if(n>=x[0])t=x[1]});return t}
+
+var RAW=`@78|An-Naba’|النبأ|Padang Berita
+عَمَّ يَتَسَاءَلُونَ|’Amma yatasa-alun|Tentang apakah mereka saling bertanya?
+عَنِ النَّبَإِ الْعَظِيمِ|’Anin naba-il ’azhim|Tentang berita yang besar,
+الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ|Alladzi hum fihi mukhtalifun|yang mereka perselisihkan.
+كَلَّا سَيَعْلَمُونَ|Kalla saya’lamun|Sekali-kali tidak! Kelak mereka akan mengetahui,
+ثُمَّ كَلَّا سَيَعْلَمُونَ|Tsumma kalla saya’lamun|kemudian sekali-kali tidak! Kelak mereka akan mengetahui.
+أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا|Alam naj’alil ardha mihada|Bukankah Kami telah menjadikan bumi sebagai hamparan?
+وَالْجِبَالَ أَوْتَادًا|Wal jibala autada|dan gunung-gunung sebagai pasak?
+وَخَلَقْنَاكُمْ أَزْوَاجًا|Wa khalaqnakum azwaja|Dan Kami jadikan kamu berpasang-pasangan,
+وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا|Wa ja’alna naumakum subata|dan Kami jadikan tidurmu untuk istirahat,
+وَجَعَلْنَا اللَّيْلَ لِبَاسًا|Wa ja’alnal laila libasa|dan Kami jadikan malam sebagai pakaian,
+وَجَعَلْنَا النَّهَارَ مَعَاشًا|Wa ja’alnan nahara ma’asya|dan Kami jadikan siang untuk mencari penghidupan.
+وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًا|Wa banaina fauqakum sab’an syidada|Dan Kami bangun di atasmu tujuh (langit) yang kokoh,
+وَجَعَلْنَا سِرَاجًا وَهَّاجًا|Wa ja’alna sirajan wahhaja|dan Kami jadikan pelita yang terang-benderang (matahari),
+وَأَنزَلْنَا مِنَ الْمُعْصِرَاتِ مَاءً ثَجَّاجًا|Wa anzalna minal mu’shirati ma-an tsajjaja|dan Kami turunkan dari awan air hujan yang tercurah,
+لِّنُخْرِجَ بِهِ حَبًّا وَنَبَاتًا|Linukhrija bihi habban wa nabata|agar Kami tumbuhkan dengannya biji-bijian dan tanaman,
+وَجَنَّاتٍ أَلْفَافًا|Wa jannatin alfafa|dan kebun-kebun yang rindang.
+إِنَّ يَوْمَ الْفَصْلِ كَانَ مِيقَاتًا|Inna yaumal fashli kana miqata|Sungguh, hari keputusan itu adalah waktu yang telah ditetapkan,
+يَوْمَ يُنفَخُ فِي الصُّورِ فَتَأْتُونَ أَفْوَاجًا|Yauma yunfakhu fish shuri fa ta-tuna afwaja|yaitu hari (ketika) sangkakala ditiup, lalu kamu datang berbondong-bondong,
+وَفُتِحَتِ السَّمَاءُ فَكَانَتْ أَبْوَابًا|Wa futihatis sama-u fa kanat abwaba|dan langit dibuka sehingga terdapat pintu-pintu,
+وَسُيِّرَتِ الْجِبَالُ فَكَانَتْ سَرَابًا|Wa suyyiratil jibalu fa kanat saraba|dan gunung-gunung dijalankan sehingga menjadi fatamorgana.
+إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا|Inna jahannama kanat mirshada|Sungguh, (neraka) Jahanam itu (tempat) mengintai,
+لِّلطَّاغِينَ مَآبًا|Lith thaghina ma-aba|menjadi tempat kembali bagi orang-orang yang melampaui batas,
+لَّابِثِينَ فِيهَا أَحْقَابًا|Labitsina fiha ahqaba|mereka tinggal di dalamnya berabad-abad lamanya,
+لَّا يَذُوقُونَ فِيهَا بَرْدًا وَلَا شَرَابًا|La yadzuquna fiha bardan wa la syaraba|mereka tidak merasakan kesejukan di dalamnya dan tidak (pula mendapat) minuman,
+إِلَّا حَمِيمًا وَغَسَّاقًا|Illa hamiman wa ghassaqa|selain air yang mendidih dan nanah,
+جَزَاءً وِفَاقًا|Jazaa-aw wifaqa|sebagai pembalasan yang setimpal.
+إِنَّهُمْ كَانُوا لَا يَرْجُونَ حِسَابًا|Innahum kanu la yarjuna hisaba|Sungguh, mereka dahulu tidak takut akan perhitungan,
+وَكَذَّبُوا بِآيَاتِنَا كِذَّابًا|Wa kadzdzabu bi-ayatina kidzdzaba|dan mereka mendustakan ayat-ayat Kami dengan sungguh-sungguh.
+وَكُلَّ شَيْءٍ أَحْصَيْنَاهُ كِتَابًا|Wa kulla syai-in ahshainahu kitaba|Dan segala sesuatu telah Kami catat dalam suatu kitab.
+فَذُوقُوا فَلَن نَّزِيدَكُمْ إِلَّا عَذَابًا|Fa dzuquu fa lan nazidakum illa ’adzaba|Maka rasakanlah! Kami tidak akan menambah kepadamu selain azab.
+إِنَّ لِلْمُتَّقِينَ مَفَازًا|Inna lil muttaqina mafaza|Sungguh, orang-orang yang bertakwa mendapat kemenangan,
+حَدَائِقَ وَأَعْنَابًا|Hada-iqa wa a’naba|(yaitu) kebun-kebun dan buah anggur,
+وَكَوَاعِبَ أَتْرَابًا|Wa kawa’iba atraba|dan gadis-gadis montok yang sebaya,
+وَكَأْسًا دِهَاقًا|Wa ka-san dihaqa|dan gelas-gelas yang penuh (berisi minuman).
+لَّا يَسْمَعُونَ فِيهَا لَغْوًا وَلَا كِذَّابًا|La yasma’una fiha laghwan wa la kidzdzaba|Di sana mereka tidak mendengar percakapan yang sia-sia dan tidak (pula) dusta,
+جَزَاءً مِّن رَّبِّكَ عَطَاءً حِسَابًا|Jazaa-am mir rabbika ’atha-an hisaba|sebagai balasan dari Tuhanmu dan pemberian yang cukup banyak,
+رَّبِّ السَّمَاوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا الرَّحْمَٰنِ لَا يَمْلِكُونَ مِنْهُ خِطَابًا|Rabbis samawati wal ardhi wa ma bainahumar rahmani la yamlikuna minhu khithaba|Tuhan (pemelihara) langit dan bumi dan apa yang ada di antara keduanya, Yang Maha Pengasih. Mereka tidak dapat berbicara dengan Dia.
+يَوْمَ يَقُومُ الرُّوحُ وَالْمَلَائِكَةُ صَفًّا لَّا يَتَكَلَّمُونَ إِلَّا مَنْ أَذِنَ لَهُ الرَّحْمَٰنُ وَقَالَ صَوَابًا|Yauma yaqumur ruhu wal malaikatu shaffa, la yatakallamuna illa man adzina lahur rahmanu wa qala shawaba|Pada hari ketika Ruh (Jibril) dan para malaikat berdiri bersaf-saf, mereka tidak berkata-kata kecuali yang telah diizinkan oleh Tuhan Yang Maha Pengasih, dan dia mengatakan yang benar.
+ذَٰلِكَ الْيَوْمُ الْحَقُّ فَمَن شَاءَ اتَّخَذَ إِلَىٰ رَبِّهِ مَآبًا|Dzalikal yaumul haqqu, faman sya-a ittakhadza ila rabbihi ma-aba|Itulah hari yang pasti terjadi. Maka siapa yang menghendaki, niscaya dia menempuh jalan kembali kepada Tuhannya.
+إِنَّا أَنذَرْنَاكُمْ عَذَابًا قَرِيبًا يَوْمَ يَنظُرُ الْمَرْءُ مَا قَدَّمَتْ يَدَاهُ وَيَقُولُ الْكَافِرُ يَا لَيْتَنِي كُنتُ تُرَابًا|Inna andzarnakum ’adzaban qariba, yauma yanzhurul mar-u ma qaddamat yadahu wa yaqulul kafiru ya laitani kuntu turaba|Sungguh, Kami telah memperingatkan kamu azab yang dekat, pada hari manusia melihat apa yang telah diperbuat kedua tangannya; dan orang kafir berkata, “Alangkah baiknya sekiranya dahulu aku jadi tanah.”
+@79|An-Nazi’at|النازعات|Lembah Kabut
+وَالنَّازِعَاتِ غَرْقًا|Wan nazi’ati gharqa|Demi (malaikat) yang mencabut (nyawa) dengan keras,
+وَالنَّاشِطَاتِ نَشْطًا|Wan nasyithati nasyetha|demi (malaikat) yang mencabut dengan lemah lembut,
+وَالسَّابِحَاتِ سَبْحًا|Was sabihati sabha|demi (malaikat) yang turun dengan cepat,
+فَالسَّابِقَاتِ سَبْقًا|Fas sabiqati sabqa|dan (malaikat) yang mendahului dengan kencang,
+فَالْمُدَبِّرَاتِ أَمْرًا|Fal mudabbirati amra|dan (malaikat) yang mengatur urusan (dunia).
+يَوْمَ تَرْجُفُ الرَّاجِفَةُ|Yauma tarjufur rajifah|(Kamu akan diberi tahu) pada hari ketika tiupan pertama mengguncangkan alam,
+تَتْبَعُهَا الرَّادِفَةُ|Tatba’uhar radifah|disusul tiupan kedua.
+قُلُوبٌ يَوْمَئِذٍ وَاجِفَةٌ|Qulubun yaumaidzin wajifah|Hati manusia pada waktu itu sangat takut,
+أَبْصَارُهَا خَاشِعَةٌ|Abshoruha khasyi’ah|pandangannya tunduk.
+يَقُولُونَ أَإِنَّا لَمَرْدُودُونَ فِي الْحَافِرَةِ|Yaqulun a-inna lamardudun fil hafirah|(Orang-orang kafir) berkata, “Apakah kita benar-benar akan dikembalikan kepada kehidupan semula?
+أَإِذَا كُنَّا عِظَامًا نَّخِرَةً|A-idza kunna ’izhaman nakhirah|Apakah (akan dibangkitkan juga) apabila kita telah menjadi tulang-belulang yang hancur?”
+قَالُوا تِلْكَ إِذًا كَرَّةٌ خَاسِرَةٌ|Qalu tilka idzan karratun khasirah|Mereka berkata, “Kalau demikian, itu suatu pengembalian yang merugikan.”
+فَإِنَّمَا هِيَ زَجْرَةٌ وَاحِدَةٌ|Fa innama hiya zajratun wahidah|Maka sesungguhnya itu hanya satu kali tiupan saja,
+فَإِذَا هُم بِالسَّاهِرَةِ|Fa idza hum bis sahirah|maka seketika itu mereka berada di permukaan bumi (yang baru).
+هَلْ أَتَاكَ حَدِيثُ مُوسَىٰ|Hal ataka haditsu musa|Sudahkah sampai kepadamu kisah Musa?
+إِذْ نَادَاهُ رَبُّهُ بِالْوَادِ الْمُقَدَّسِ طُوًى|Idz nadahu rabbuhu bil wadil muqaddasi thuwa|Ketika Tuhannya menyerunya di lembah suci, Tuwa,
+اذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُ طَغَىٰ|Idzhab ila fir’auna innahu thagha|“Pergilah kepada Fir‘aun, sesungguhnya dia telah melampaui batas,
+فَقُلْ هَل لَّكَ إِلَىٰ أَن تَزَكَّىٰ|Faqul hal laka ila an tazakka|dan katakanlah (kepada Fir‘aun), ‘Adakah keinginan bagimu untuk menyucikan diri (dari kesesatan),
+وَأَهْدِيَكَ إِلَىٰ رَبِّكَ فَتَخْشَىٰ|Wa ahdiyaka ila rabbika fa takhsya|dan engkau akan kupimpin ke jalan Tuhanmu agar engkau takut (kepada-Nya)?’”
+فَأَرَاهُ الْآيَةَ الْكُبْرَىٰ|Fa araahul ayatal kubra|Lalu (Musa) memperlihatkan kepadanya mukjizat yang besar.
+فَكَذَّبَ وَعَصَىٰ|Fa kadzdzaba wa ’asha|Tetapi dia (Fir‘aun) mendustakan dan mendurhakai.
+ثُمَّ أَدْبَرَ يَسْعَىٰ|Tsumma adbara yas’a|Kemudian dia berpaling seraya berusaha menantang (Musa).
+فَحَشَرَ فَنَادَىٰ|Fa hasyara fa nada|Lalu dia mengumpulkan (pembesar-pembesarnya) dan berseru,
+فَقَالَ أَنَا رَبُّكُمُ الْأَعْلَىٰ|Fa qala ana rabbukumul a’la|(seraya) berkata, “Akulah tuhanmu yang paling tinggi.”
+فَأَخَذَهُ اللَّهُ نَكَالَ الْآخِرَةِ وَالْأُولَىٰ|Fa akhadzahullahu nakalal akhirati wal ula|Maka Allah menghukumnya dengan azab di akhirat dan azab di dunia.
+إِنَّ فِي ذَٰلِكَ لَعِبْرَةً لِّمَن يَخْشَىٰ|Inna fi dzalika la’ibratal liman yakhsya|Sungguh, pada yang demikian itu terdapat pelajaran bagi orang yang takut (kepada Allah).
+أَأَنتُمْ أَشَدُّ خَلْقًا أَمِ السَّمَاءُ بَنَاهَا|A-antum asyaddu khalqan amis sama-u, banaha|Apakah penciptaan kamu yang lebih berat ataukah langit yang telah dibangun-Nya?
+رَفَعَ سَمْكَهَا فَسَوَّاهَا|Rafa’a samkaha fa sawwaha|Dia telah meninggikan bangunannya lalu menyempurnakannya,
+وَأَغْطَشَ لَيْلَهَا وَأَخْرَجَ ضُحَاهَا|Wa aghthasya lailaha wa akhraja dhuhaha|dan Dia menjadikan malamnya gelap gulita, dan menjadikan siangnya terang benderang,
+وَالْأَرْضَ بَعْدَ ذَٰلِكَ دَحَاهَا|Wal ardha ba’da dzalika dahaha|dan bumi setelah itu Dia hamparkan.
+أَخْرَجَ مِنْهَا مَاءَهَا وَمَرْعَاهَا|Akhraja minha ma-aha wa mar’aha|Darinya Dia pancarkan mata air dan (Dia tumbuhkan) tumbuh-tumbuhannya,
+وَالْجِبَالَ أَرْسَاهَا|Wal jibala arsaha|dan gunung-gunung Dia pancangkan dengan teguh,
+مَتَاعًا لَّكُمْ وَلِأَنْعَامِكُمْ|Mata’al lakum wa li-an’amikum|(semua itu) untuk kesenanganmu dan binatang-binatang ternakmu.
+فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ|Fa idza ja-atith thammatul kubra|Maka apabila malapetaka yang sangat besar (hari Kiamat) telah datang,
+يَوْمَ يَتَذَكَّرُ الْإِنسَانُ مَا سَعَىٰ|Yauma yatadzakkarul insanu ma sa’a|yaitu pada hari ketika manusia teringat apa yang telah dikerjakannya,
+وَبُرِّزَتِ الْجَحِيمُ لِمَن يَرَىٰ|Wa burrizatil jahimu liman yara|dan neraka diperlihatkan kepada setiap orang yang melihat,
+فَأَمَّا مَن طَغَىٰ|Fa amma man thagha|maka adapun orang yang melampaui batas,
+وَآثَرَ الْحَيَاةَ الدُّنْيَا|Wa atsaral hayatad dunya|dan lebih mengutamakan kehidupan dunia,
+فَإِنَّ الْجَحِيمَ هِيَ الْمَأْوَىٰ|Fa innal jahima hiyal ma’wa|maka sungguh, nerakalah tempat tinggalnya.
+وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِ وَنَهَى النَّفْسَ عَنِ الْهَوَىٰ|Wa amma man khafa maqama rabbihi wa nahan nafsa ’anil hawa|Dan adapun orang yang takut akan kebesaran Tuhannya dan menahan diri dari keinginan hawa nafsunya,
+فَإِنَّ الْجَنَّةَ هِيَ الْمَأْوَىٰ|Fa innal jannata hiyal ma’wa|maka sungguh, surgalah tempat tinggal(nya).
+يَسْأَلُونَكَ عَنِ السَّاعَةِ أَيَّانَ مُرْسَاهَا|Yas-alunaka ’anis sa’ati ayyana mursaha|(Orang-orang kafir) bertanya kepadamu (Muhammad) tentang hari Kiamat, “Kapankah terjadinya?”
+فِيمَ أَنتَ مِن ذِكْرَاهَا|Fima anta min dzikraha|Untuk apa engkau menyebutkannya (waktunya)?
+إِلَىٰ رَبِّكَ مُنتَهَاهَا|Ila rabbika muntahaha|Kepada Tuhanmulah (dikembalikan) kesudahannya (ketentuan waktunya).
+إِنَّمَا أَنتَ مُنذِرُ مَن يَخْشَاهَا|Innama anta mundziru man yakhsyaha|Engkau hanyalah pemberi peringatan bagi siapa yang takut kepadanya (Kiamat).
+كَأَنَّهُمْ يَوْمَ يَرَوْنَهَا لَمْ يَلْبَثُوا إِلَّا عَشِيَّةً أَوْ ضُحَاهَا|Ka-annahum yauma yaraunaha lam yalbatsu illa ’asyiyyatan au dhuhaha|Pada hari ketika mereka melihat hari Kiamat itu, (mereka merasa) seakan-akan hanya sebentar saja tinggal (di dunia) pada waktu sore atau pagi hari.
+@80|‘Abasa|عبس|Jalan Setapak
+عَبَسَ وَتَوَلَّىٰ|’Abasa wa tawalla|Dia (Muhammad) berwajah masam dan berpaling,
+أَن جَاءَهُ الْأَعْمَىٰ|An ja-ahul a’ma|karena seorang buta datang kepadanya (Abdullah bin Ummi Maktum).
+وَمَا يُدْرِيكَ لَعَلَّهُ يَزَّكَّىٰ|Wa ma yudrika la’allahu yazzakka|Dan tahukah engkau barangkali dia ingin menyucikan dirinya (dari dosa),
+أَوْ يَذَّكَّرُ فَتَنفَعَهُ الذِّكْرَىٰ|Au yadzdzakkaru fa tanfa’ahudz dzikra|atau dia (ingin) mendapatkan pengajaran, lalu pengajaran itu bermanfaat baginya?
+أَمَّا مَنِ اسْتَغْنَىٰ|Amma manistaghna|Adapun orang yang merasa dirinya serba cukup,
+فَأَنتَ لَهُ تَصَدَّىٰ|Fa anta lahu tashadda|maka engkau memberi perhatian kepadanya.
+وَمَا عَلَيْكَ أَلَّا يَزَّكَّىٰ|Wa ma ’alaika alla yazzakka|Padahal tidak ada (cela) atasmu kalau dia tidak menyucikan diri (beriman).
+وَأَمَّا مَن جَاءَكَ يَسْعَىٰ|Wa amma man ja-aka yas’a|Dan adapun orang yang datang kepadamu dengan bersegera (untuk mendapatkan pengajaran),
+وَهُوَ يَخْشَىٰ|Wa huwa yakhsya|sedang dia takut (kepada Allah),
+فَأَنتَ عَنْهُ تَلَهَّىٰ|Fa anta ’anhu talahha|engkau malah mengabaikannya.
+كَلَّا إِنَّهَا تَذْكِرَةٌ|Kalla innaha tadzkirah|Sekali-kali jangan (begitu)! Sungguh, (ajaran-ajaran Allah) itu suatu peringatan,
+فَمَن شَاءَ ذَكَرَهُ|Faman sya-a dzakarah|maka siapa yang menghendaki, tentulah dia akan memperhatikannya,
+فِي صُحُفٍ مُّكَرَّمَةٍ|Fi shuhufim mukarramah|di dalam kitab-kitab yang dimuliakan,
+مَّرْفُوعَةٍ مُّطَهَّرَةٍ|Marfu’atim muthahharah|yang ditinggikan lagi disucikan,
+بِأَيْدِي سَفَرَةٍ|Bi-aidi safarah|di tangan para utusan (malaikat),
+كِرَامٍ بَرَرَةٍ|Kiramim bararah|yang mulia lagi berbakti.
+قُتِلَ الْإِنسَانُ مَا أَكْفَرَهُ|Qutilal insanu ma akfarah|Celakalah manusia! Alangkah kufurnya dia!
+مِنْ أَيِّ شَيْءٍ خَلَقَهُ|Min ayyi syai-in khalaqah|Dari apakah Dia menciptakannya?
+مِن نُّطْفَةٍ خَلَقَهُ فَقَدَّرَهُ|Min nuthfah, khalaqahu fa qaddarah|Dari setetes mani, Dia menciptakannya lalu menentukannya.
+ثُمَّ السَّبِيلَ يَسَّرَهُ|Tsummas sabila yassarah|Kemudian jalannya Dia mudahkan,
+ثُمَّ أَمَاتَهُ فَأَقْبَرَهُ|Tsumma amatahu fa aqbarah|kemudian Dia mematikannya lalu menguburkannya,
+ثُمَّ إِذَا شَاءَ أَنشَرَهُ|Tsumma idza sya-a ansyarah|kemudian jika Dia menghendaki, Dia membangkitkannya kembali.
+كَلَّا لَمَّا يَقْضِ مَا أَمَرَهُ|Kalla lamma yaqdhi ma amarah|Sekali-kali jangan (begitu)! Dia (manusia) belum melaksanakan apa yang Dia perintahkan kepadanya.
+فَلْيَنظُرِ الْإِنسَانُ إِلَىٰ طَعَامِهِ|Falyanzhuril insanu ila tha’amih|Maka hendaklah manusia memperhatikan makanannya.
+أَنَّا صَبَبْنَا الْمَاءَ صَبًّا|Anna shababnal ma-a shabba|Kamilah yang telah mencurahkan air melimpah (dari langit),
+ثُمَّ شَقَقْنَا الْأَرْضَ شَقًّا|Tsumma syaqaqnal ardha syaqqa|kemudian Kami belah bumi dengan sebaik-baiknya,
+فَأَنبَتْنَا فِيهَا حَبًّا|Fa ambatna fiha habba|lalu Kami tumbuhkan biji-bijian di sana,
+وَعِنَبًا وَقَضْبًا|Wa ’inabaw wa qadhba|dan anggur dan sayur-sayuran,
+وَزَيْتُونًا وَنَخْلًا|Wa zaitunaw wa nakhla|dan zaitun dan pohon kurma,
+وَحَدَائِقَ غُلْبًا|Wa hada-iqa ghulba|dan kebun-kebun (yang) rindang,
+وَفَاكِهَةً وَأَبًّا|Wa fakihataw wa abba|dan buah-buahan serta rumput-rumputan,
+مَّتَاعًا لَّكُمْ وَلِأَنْعَامِكُمْ|Mata’al lakum wa li-an’amikum|untuk kesenanganmu dan untuk hewan-hewan ternakmu.
+فَإِذَا جَاءَتِ الصَّاخَّةُ|Fa idza ja-atish shakhkhah|Maka apabila datang suara yang memekakkan (tiupan sangkakala kedua),
+يَوْمَ يَفِرُّ الْمَرْءُ مِنْ أَخِيهِ|Yauma yafirrul mar-u min akhih|pada hari itu manusia lari dari saudaranya,
+وَأُمِّهِ وَأَبِيهِ|Wa ummihi wa abih|dan dari ibu dan bapaknya,
+وَصَاحِبَتِهِ وَبَنِيهِ|Wa shahibatihi wa banih|dan dari istri dan anak-anaknya.
+لِكُلِّ امْرِئٍ مِّنْهُمْ يَوْمَئِذٍ شَأْنٌ يُغْنِيهِ|Likullimri-im minhum yaumaidzin sya’nun yughnih|Setiap orang dari mereka pada hari itu mempunyai urusan yang menyibukkannya.
+وُجُوهٌ يَوْمَئِذٍ مُّسْفِرَةٌ|Wujuhuy yaumaidzin musfirah|Pada hari itu ada wajah-wajah yang berseri-seri,
+ضَاحِكَةٌ مُّسْتَبْشِرَةٌ|Dhahikatum mustabsyirah|tertawa dan gembira ria.
+وَوُجُوهٌ يَوْمَئِذٍ عَلَيْهَا غَبَرَةٌ|Wa wujuhuy yaumaidzin ’alaiha ghabarah|Dan pada hari itu ada (pula) wajah-wajah yang tertutup debu (suram),
+تَرْهَقُهَا قَتَرَةٌ|Tarhaquha qatarah|tertutup oleh kegelapan (ditimpa kehinaan dan kesusahan).
+أُولَٰئِكَ هُمُ الْكَفَرَةُ الْفَجَرَةُ|Ulaa-ika humul kafaratul fajarah|Mereka itulah orang-orang kafir yang durhaka.
+@81|At-Takwir|التكوير|Langit Menggulung
+إِذَا الشَّمْسُ كُوِّرَتْ|Idzasy syamsu kuwwirat|Apabila matahari digulung,
+وَإِذَا النُّجُومُ انكَدَرَتْ|Wa idzan nujumun kadarat|dan apabila bintang-bintang berjatuhan,
+وَإِذَا الْجِبَالُ سُيِّرَتْ|Wa idzal jibalu suyyirat|dan apabila gunung-gunung dihancurkan,
+وَإِذَا الْعِشَارُ عُطِّلَتْ|Wa idzal ’isyaru ’uththilat|dan apabila unta-unta betina yang bunting ditinggalkan (tidak terurus),
+وَإِذَا الْوُحُوشُ حُشِرَتْ|Wa idzal wuhusyu hushirat|dan apabila binatang-binatang liar dikumpulkan,
+وَإِذَا الْبِحَارُ سُجِّرَتْ|Wa idzal bihaaru sujjirat|dan apabila lautan dipanaskan,
+وَإِذَا النُّفُوسُ زُوِّجَتْ|Wa idzan nufusu zuwwijat|dan apabila ruh-ruh dipertemukan (dengan tubuh),
+وَإِذَا الْمَوْءُودَةُ سُئِلَتْ|Wa idzal mau-udatu su-ilat|dan apabila bayi perempuan yang dikubur hidup-hidup ditanya,
+بِأَيِّ ذَنبٍ قُتِلَتْ|Bi-ayyi dzambin qutilat|karena dosa apa dia dibunuh?
+وَإِذَا الصُّحُفُ نُشِرَتْ|Wa idzash shuhufu nusyirat|dan apabila catatan-catatan (amal) dibuka,
+وَإِذَا السَّمَاءُ كُشِطَتْ|Wa idzas sama-u kusyithat|dan apabila langit dilenyapkan,
+وَإِذَا الْجَحِيمُ سُعِّرَتْ|Wa idzal jahimu su’’irat|dan apabila neraka Jahim dinyalakan,
+وَإِذَا الْجَنَّةُ أُزْلِفَتْ|Wa idzal jannatu uzlifat|dan apabila surga didekatkan,
+عَلِمَتْ نَفْسٌ مَّا أَحْضَرَتْ|’Alimat nafsum ma ahdharat|setiap jiwa akan mengetahui apa yang telah dikerjakannya.
+فَلَا أُقْسِمُ بِالْخُنَّسِ|Fala uqsimu bil khunnas|Maka Aku bersumpah demi bintang-bintang yang beredar,
+الْجَوَارِ الْكُنَّسِ|Al-jawaril kunnas|yang berjalan dan menghilang,
+وَاللَّيْلِ إِذَا عَسْعَسَ|Wal laili idza ’as’as|demi malam apabila telah larut,
+وَالصُّبْحِ إِذَا تَنَفَّسَ|Wash shubhi idza tanaffas|demi subuh apabila fajarnya mulai menyingsing,
+إِنَّهُ لَقَوْلُ رَسُولٍ كَرِيمٍ|Innahu laqaulu rasulin karim|sesungguhnya (Al-Qur’an) itu benar-benar firman (Allah yang dibawa) utusan yang mulia (Jibril),
+ذِي قُوَّةٍ عِندَ ذِي الْعَرْشِ مَكِينٍ|Dzi quwwatin ’inda dzil ’arsyi makin|yang mempunyai kekuatan, yang berkedudukan tinggi di sisi (Allah) pemilik ‘Arsy,
+مُّطَاعٍ ثَمَّ أَمِينٍ|Mutha’in tsamma amin|yang di sana (di alam malaikat) ditaati dan dipercaya.
+وَمَا صَاحِبُكُم بِمَجْنُونٍ|Wa ma shahibukum bimajnun|Dan temanmu (Muhammad) itu bukanlah orang gila.
+وَلَقَدْ رَآهُ بِالْأُفُقِ الْمُبِينِ|Wa laqad ra-ahu bil ufuqil mubin|Dan sungguh, dia (Muhammad) telah melihat Jibril di ufuk yang terang.
+وَمَا هُوَ عَلَى الْغَيْبِ بِضَنِينٍ|Wa ma huwa ’alal ghaibi bidhanin|Dan dia (Muhammad) bukanlah seorang yang kikir (menyampaikan) yang gaib.
+وَمَا هُوَ بِقَوْلِ شَيْطَانٍ رَّجِيمٍ|Wa ma huwa biqauli syaithanir rajim|Dan (Al-Qur’an) itu bukanlah perkataan setan yang terkutuk,
+فَأَيْنَ تَذْهَبُونَ|Fa aina tadzhabun|maka ke manakah kamu akan pergi?
+إِنْ هُوَ إِلَّا ذِكْرٌ لِّلْعَالَمِينَ|In huwa illa dzikrul lil’alamin|Al-Qur’an itu tidak lain adalah peringatan bagi seluruh alam,
+لِمَن شَاءَ مِنكُمْ أَن يَسْتَقِيمَ|Liman sya-a minkum an yastaqim|(yaitu) bagi siapa di antara kamu yang menghendaki menempuh jalan yang lurus.
+وَمَا تَشَاءُونَ إِلَّا أَن يَشَاءَ اللَّهُ رَبُّ الْعَالَمِينَ|Wa ma tasya-una illa an yasya-allahu rabbul ’alamin|Dan kamu tidak dapat menghendaki (menempuh jalan itu), kecuali bila dikehendaki Allah, Tuhan seluruh alam.
+@82|Al-Infithar|الانفطار|Langit Terbelah
+إِذَا السَّمَاءُ انفَطَرَتْ|Idzas sama-un fatharat|Apabila langit terbelah,
+وَإِذَا الْكَوَاكِبُ انتَثَرَتْ|Wa idzal kawakibun tatsarat|dan apabila bintang-bintang berjatuhan,
+وَإِذَا الْبِحَارُ فُجِّرَتْ|Wa idzal bihaaru fujjirat|dan apabila lautan dijadikan meluap,
+وَإِذَا الْقُبُورُ بُعْثِرَتْ|Wa idzal qubuuru bu’tsirat|dan apabila kuburan-kuburan dibongkar,
+عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ|’Alimat nafsum ma qaddamat wa akhkharat|setiap jiwa akan mengetahui apa yang telah dikerjakan dan yang dilalaikannya.
+يَا أَيُّهَا الْإِنسَانُ مَا غَرَّكَ بِرَبِّكَ الْكَرِيمِ|Ya ayyuhal insanu ma gharraka birabbikal karim|Wahai manusia! Apakah yang telah memperdayakan kamu (berbuat durhaka) terhadap Tuhanmu Yang Maha Pemurah?
+الَّذِي خَلَقَكَ فَسَوَّاكَ فَعَدَلَكَ|Alladzi khalaqaka fasawwaka fa’adalak|Yang telah menciptakanmu lalu menyempurnakan kejadianmu dan menjadikan (susunan tubuh)mu seimbang,
+فِي أَيِّ صُورَةٍ مَّا شَاءَ رَكَّبَكَ|Fi ayyi shuratin ma sya-a rakkabak|dalam bentuk apa saja yang Dia kehendaki, Dia menyusun tubuhmu.
+كَلَّا بَلْ تُكَذِّبُونَ بِالدِّينِ|Kalla bal tukadzdzibuna bid din|Sekali-kali jangan (begitu)! Bahkan kamu mendustakan hari pembalasan.
+وَإِنَّ عَلَيْكُمْ لَحَافِظِينَ|Wa inna ’alaikum lahafizhin|Padahal sesungguhnya bagi kamu ada (malaikat-malaikat) yang mengawasi (pekerjaanmu),
+كِرَامًا كَاتِبِينَ|Kiraman katibin|yang mulia (di sisi Allah) dan mencatat (pekerjaanmu),
+يَعْلَمُونَ مَا تَفْعَلُونَ|Ya’lamuna ma taf’alun|mereka mengetahui apa yang kamu kerjakan.
+إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ|Innal abrara lafi na’im|Sungguh, orang-orang yang berbakti benar-benar berada dalam (surga yang penuh) kenikmatan,
+وَإِنَّ الْفُجَّارَ لَفِي جَحِيمٍ|Wa innal fujjara lafi jahim|dan sungguh, orang-orang yang durhaka benar-benar berada dalam neraka.
+يَصْلَوْنَهَا يَوْمَ الدِّينِ|Yashlaunaha yaumad din|Mereka masuk ke dalamnya pada hari pembalasan.
+وَمَا هُمْ عَنْهَا بِغَائِبِينَ|Wa ma hum ’anha bighaaibin|Dan mereka tidak akan dapat keluar dari neraka itu.
+وَمَا أَدْرَاكَ مَا يَوْمُ الدِّينِ|Wa ma adraka ma yaumud din|Dan tahukah kamu apakah hari pembalasan itu?
+ثُمَّ مَا أَدْرَاكَ مَا يَوْمُ الدِّينِ|Tsumma ma adraka ma yaumud din|Sekali lagi, tahukah kamu apakah hari pembalasan itu?
+يَوْمَ لَا تَمْلِكُ نَفْسٌ لِّنَفْسٍ شَيْئًا ۖ وَالْأَمْرُ يَوْمَئِذٍ لِّلَّهِ|Yauma la tamliku nafsul linafsin syai-a, wal amru yaumaidzil lillah|(Yaitu) hari (ketika) seseorang tidak berdaya sedikit pun untuk menolong orang lain. Dan segala urusan pada hari itu dalam kekuasaan Allah.
+@83|Al-Muthaffifin|المطففين|Pasar Curang
+وَيْلٌ لِّلْمُطَفِّفِينَ|Wailul lilmuthaffifin|Celakalah bagi orang-orang yang curang (dalam menakar dan menimbang)!
+الَّذِينَ إِذَا اكْتَالُوا عَلَى النَّاسِ يَسْتَوْفُونَ|Alladzina idzaktalu ’alan nasi yastaufun|(Yaitu) orang-orang yang apabila menerima takaran dari orang lain mereka minta dicukupkan,
+وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ|Wa idza kaluhum aw wazanuhum yukhsirun|dan apabila mereka menakar atau menimbang (untuk orang lain), mereka mengurangi.
+أَلَا يَظُنُّ أُولَٰئِكَ أَنَّهُم مَّبْعُوثُونَ|Ala yazhunnu ulaa-ika annahum mab’utsun|Tidakkah mereka itu mengira bahwa mereka akan dibangkitkan,
+لِيَوْمٍ عَظِيمٍ|Liyaumin ’azhim|pada suatu hari yang besar,
+يَوْمَ يَقُومُ النَّاسُ لِرَبِّ الْعَالَمِينَ|Yauma yaqumun nasu lirabbil ’alamin|(yaitu) hari (ketika) semua orang bangkit menghadap Tuhan seluruh alam?
+كَلَّا إِنَّ كِتَابَ الْفُجَّارِ لَفِي سِجِّينٍ|Kalla inna kitabal fujjari lafi sijjin|Sekali-kali jangan (curang), karena sesungguhnya catatan orang yang durhaka benar-benar tersimpan dalam Sijjin.
+وَمَا أَدْرَاكَ مَا سِجِّينٌ|Wa ma adraka ma sijjin|Dan tahukah kamu apakah Sijjin itu?
+كِتَابٌ مَّرْقُومٌ|Kitabum marqum|(Ialah) kitab yang berisi catatan (amal).
+وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ|Wailuy yaumaidzil lilmukadzdzibin|Celakalah pada hari itu bagi orang-orang yang mendustakan,
+الَّذِينَ يُكَذِّبُونَ بِيَوْمِ الدِّينِ|Alladzina yukadzdzibuna biyaumid din|(yaitu) orang-orang yang mendustakan hari pembalasan.
+وَمَا يُكَذِّبُ بِهِ إِلَّا كُلُّ مُعْتَدٍ أَثِيمٍ|Wa ma yukadzdzibu bihi illa kullu mu’tadin atsim|Dan tidak ada yang mendustakannya kecuali setiap orang yang melampaui batas dan berdosa,
+إِذَا تُتْلَىٰ عَلَيْهِ آيَاتُنَا قَالَ أَسَاطِيرُ الْأَوَّلِينَ|Idza tutla ’alaihi ayatuna qala asathirul awwalin|apabila ayat-ayat Kami dibacakan kepadanya, dia berkata, “(Ini adalah) dongeng-dongeng orang dahulu.”
+كَلَّا ۖ بَلْ ۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُوا يَكْسِبُونَ|Kalla bal rana ’ala qulubihim ma kanu yaksibun|Sekali-kali tidak! Bahkan apa yang mereka kerjakan itu telah menutupi hati mereka.
+كَلَّا إِنَّهُمْ عَن رَّبِّهِمْ يَوْمَئِذٍ لَّمَحْجُوبُونَ|Kalla innahum ’an rabbihim yaumaidzil lamahjubun|Sekali-kali tidak! Sesungguhnya mereka pada hari itu benar-benar terhalang dari (melihat) Tuhannya.
+ثُمَّ إِنَّهُمْ لَصَالُو الْجَحِيمِ|Tsumma innahum lashalul jahim|Kemudian, sesungguhnya mereka benar-benar masuk (neraka) Jahim.
+ثُمَّ يُقَالُ هَٰذَا الَّذِي كُنتُم بِهِ تُكَذِّبُونَ|Tsumma yuqalu hadzal ladzi kuntum bihi tukadzdzibun|Kemudian, dikatakan (kepada mereka), “Inilah (azab) yang dahulu kamu dustakan.”
+كَلَّا إِنَّ كِتَابَ الْأَبْرَارِ لَفِي عِلِّيِّينَ|Kalla inna kitabal abrari lafi ’illiyyin|Sekali-kali tidak! Sesungguhnya catatan orang-orang yang berbakti itu benar-benar tersimpan dalam ‘Illiyyin.
+وَمَا أَدْرَاكَ مَا عِلِّيُّونَ|Wa ma adraka ma ’illiyyun|Dan tahukah kamu apakah ‘Illiyyin itu?
+كِتَابٌ مَّرْقُومٌ|Kitabum marqum|(Ialah) kitab yang berisi catatan (amal).
+يَشْهَدُهُ الْمُقَرَّبُونَ|Yasyhaduhul muqarrabun|Yang disaksikan oleh (malaikat-malaikat) yang didekatkan (kepada Allah).
+إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ|Innal abrara lafi na’im|Sungguh, orang-orang yang berbakti benar-benar berada dalam kenikmatan (surga),
+عَلَى الْأَرَائِكِ يَنظُرُونَ|’Alal ara-iki yanzhurun|mereka (duduk) di atas dipan-dipan sambil memandang.
+تَعْرِفُ فِي وُجُوهِهِمْ نَضْرَةَ النَّعِيمِ|Ta’rifu fi wujuhihim nadhratan na’im|Kamu dapat mengetahui dari wajah mereka kenikmatan yang berseri-seri.
+يُسْقَوْنَ مِن رَّحِيقٍ مَّخْتُومٍ|Yusqauna mir rahiqim makhtum|Mereka diberi minum dari khamar murni yang dilak (tempatnya),
+خِتَامُهُ مِسْكٌ ۚ وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ|Khitamuhu misk, wa fi dzalika falyatanafasil mutanafisun|laknya adalah kesturi. Dan untuk yang demikian itu hendaknya orang berlomba-lomba.
+وَمِزَاجُهُ مِن تَسْنِيمٍ|Wa mizajuhu min tasnim|Dan campurannya dari Tasnim,
+عَيْنًا يَشْرَبُ بِهَا الْمُقَرَّبُونَ|’Ainay yasyrabu bihal muqarrabun|(yaitu) mata air yang diminum oleh orang-orang yang dekat (kepada Allah).
+إِنَّ الَّذِينَ أَجْرَمُوا كَانُوا مِنَ الَّذِينَ آمَنُوا يَضْحَكُونَ|Innal ladzina ajramu kanu minal ladzina amanu yadhhakun|Sesungguhnya orang-orang yang berdosa dahulu menertawakan orang-orang yang beriman.
+وَإِذَا مَرُّوا بِهِمْ يَتَغَامَزُونَ|Wa idza marru bihim yataghamazun|Dan apabila mereka (orang-orang beriman) melewati mereka, mereka saling mengedip-ngedipkan matanya.
+وَإِذَا انقَلَبُوا إِلَىٰ أَهْلِهِمُ انقَلَبُوا فَكِهِينَ|Wa idzanqalabu ila ahlihimunqalabu fakihin|Dan apabila mereka kembali kepada kaumnya, mereka kembali dengan gembira.
+وَإِذَا رَأَوْهُمْ قَالُوا إِنَّ هَٰؤُلَاءِ لَضَالُّونَ|Wa idza ra-auhum qalu inna ha-ulaa-i ladhallun|Dan apabila mereka melihat orang-orang mukmin, mereka berkata, “Sesungguhnya mereka benar-benar orang-orang yang sesat.”
+وَمَا أُرْسِلُوا عَلَيْهِمْ حَافِظِينَ|Wa ma ursilu ’alaihim hafizhin|Padahal mereka tidak diutus sebagai penjaga bagi orang-orang mukmin.
+فَالْيَوْمَ الَّذِينَ آمَنُوا مِنَ الْكُفَّارِ يَضْحَكُونَ|Fal yaumal ladzina amanu minal kuffari yadhhakun|Maka pada hari ini, orang-orang yang beriman menertawakan orang-orang kafir,
+عَلَى الْأَرَائِكِ يَنظُرُونَ|’Alal ara-iki yanzhurun|mereka (duduk) di atas dipan-dipan sambil memandang.
+هَلْ ثُوِّبَ الْكُفَّارُ مَا كَانُوا يَفْعَلُونَ|Hal tsuwwibal kuffaru ma kanu yaf’alun|Apakah orang-orang kafir itu telah diberi balasan atas apa yang dahulu mereka kerjakan?
+@84|Al-Insyiqaq|الانشقاق|Langit Retak
+إِذَا السَّمَاءُ انشَقَّتْ|Idzas sama-unsyaqqat|Apabila langit terbelah,
+وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ|Wa adzinat lirabbiha wa huqqat|dan patuh kepada Tuhannya, dan sudah semestinya patuh,
+وَإِذَا الْأَرْضُ مُدَّتْ|Wa idzal ardhu muddat|dan apabila bumi diratakan,
+وَأَلْقَتْ مَا فِيهَا وَتَخَلَّتْ|Wa alqat ma fiha wa takhallat|dan memuntahkan apa yang ada di dalamnya dan menjadi kosong,
+وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ|Wa adzinat lirabbiha wa huqqat|dan patuh kepada Tuhannya, dan sudah semestinya patuh.
+يَا أَيُّهَا الْإِنسَانُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًا فَمُلَاقِيهِ|Ya ayyuhal insanu innaka kadihun ila rabbika kadhan fa mulaqih|Wahai manusia! Sesungguhnya kamu telah bekerja keras menuju Tuhanmu, maka kamu akan menemui-Nya.
+فَأَمَّا مَنْ أُوتِيَ كِتَابَهُ بِيَمِينِهِ|Fa amma man utiya kitabahu biyaminih|Maka adapun orang yang catatannya diberikan di tangan kanannya,
+فَسَوْفَ يُحَاسَبُ حِسَابًا يَسِيرًا|Fa saufa yuhasabu hisaban yasira|maka dia akan diperiksa dengan pemeriksaan yang mudah,
+وَيَنقَلِبُ إِلَىٰ أَهْلِهِ مَسْرُورًا|Wa yanqalibu ila ahlihi masrura|dan dia akan kembali kepada keluarganya (yang sama-sama beriman) dengan gembira.
+وَأَمَّا مَنْ أُوتِيَ كِتَابَهُ وَرَاءَ ظَهْرِهِ|Wa amma man utiya kitabahu wara-a zhahrih|Dan adapun orang yang catatannya diberikan dari belakang punggungnya,
+فَسَوْفَ يَدْعُو ثُبُورًا|Fa saufa yad’u tsuburan|maka dia akan berteriak, “Celakalah aku!”
+وَيَصْلَىٰ سَعِيرًا|Wa yashla sa’ira|Dan dia akan masuk ke dalam api yang menyala-nyala (neraka).
+إِنَّهُ كَانَ فِي أَهْلِهِ مَسْرُورًا|Innahu kana fi ahlihi masrura|Sesungguhnya dia dahulu (di dunia) bergembira di kalangan keluarganya (sesama kafir).
+إِنَّهُ ظَنَّ أَن لَّن يَحُورَ|Innahu zhanna an lay yahur|Sungguh, dia mengira bahwa dia tidak akan kembali (kepada Tuhannya).
+بَلَىٰ إِنَّ رَبَّهُ كَانَ بِهِ بَصِيرًا|Bala inna rabbahu kana bihi bashira|Tidak demikian, sesungguhnya Tuhannya selalu melihatnya.
+فَلَا أُقْسِمُ بِالشَّفَقِ|Fala uqsimu bisy syafaq|Maka Aku bersumpah demi cahaya merah pada waktu senja,
+وَاللَّيْلِ وَمَا وَسَقَ|Wal laili wa ma wasaq|demi malam dan apa yang diselubunginya,
+وَالْقَمَرِ إِذَا اتَّسَقَ|Wal qamari idzattasaq|dan demi bulan apabila telah menjadi purnama,
+لَتَرْكَبُنَّ طَبَقًا عَن طَبَقٍ|Latarkabunna thabaqan ’an thabaq|sungguh, kamu akan menempuh tingkat demi tingkat (dalam kehidupan).
+فَمَا لَهُمْ لَا يُؤْمِنُونَ|Fama lahum la yu’minun|Maka mengapa mereka tidak mau beriman?
+وَإِذَا قُرِئَ عَلَيْهِمُ الْقُرْآنُ لَا يَسْجُدُونَ|Wa idza quri-a ’alaihimul qur-anu la yasjudun|Dan apabila Al-Qur’an dibacakan kepada mereka, mereka tidak mau bersujud.
+بَلِ الَّذِينَ كَفَرُوا يُكَذِّبُونَ|Balil ladzina kafaru yukadzdzibun|Bahkan orang-orang kafir itu mendustakan(nya).
+وَاللَّهُ أَعْلَمُ بِمَا يُوعُونَ|Wallahu a’lamu bima yu’un|Padahal Allah lebih mengetahui apa yang mereka sembunyikan (dalam hati mereka).
+فَبَشِّرْهُم بِعَذَابٍ أَلِيمٍ|Fa basysyirhum bi’adzabin alim|Maka sampaikanlah kepada mereka (Muhammad), (bahwa mereka akan mendapat) azab yang pedih,
+إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ|Illal ladzina amanu wa ’amilush shalihati lahum ajrun ghairu mamnun|kecuali orang-orang yang beriman dan mengerjakan kebajikan, mereka akan mendapat pahala yang tidak putus-putusnya.
+@85|Al-Buruj|البروج|Menara Bintang
+وَالسَّمَاءِ ذَاتِ الْبُرُوجِ|Was sama-i dzatil buruj|Demi langit yang mempunyai gugusan bintang,
+وَالْيَوْمِ الْمَوْعُودِ|Wal yaumil mau’ud|dan demi hari yang dijanjikan,
+وَشَاهِدٍ وَمَشْهُودٍ|Wa syahidiw wa masyhud|dan demi yang menyaksikan dan yang disaksikan.
+قُتِلَ أَصْحَابُ الْأُخْدُودِ|Qutila ashhabul ukhdud|Binasalah orang-orang yang membuat parit (yang berapi),
+النَّارِ ذَاتِ الْوَقُودِ|An-nari dzatil waqud|yang berapi (dinyalakan) dengan kayu bakar,
+إِذْ هُمْ عَلَيْهَا قُعُودٌ|Idz hum ’alaiha qu’ud|ketika mereka duduk di sekitarnya,
+وَهُمْ عَلَىٰ مَا يَفْعَلُونَ بِالْمُؤْمِنِينَ شُهُودٌ|Wa hum ’ala ma yaf’aluna bil mu’minina syuhud|sambil menyaksikan apa yang mereka perbuat terhadap orang-orang mukmin.
+وَمَا نَقَمُوا مِنْهُمْ إِلَّا أَن يُؤْمِنُوا بِاللَّهِ الْعَزِيزِ الْحَمِيدِ|Wa ma naqamu minhum illa ay yu’minu billahil ’azizil hamid|Dan mereka menyiksa orang-orang mukmin itu hanya karena (orang-orang mukmin itu) beriman kepada Allah Yang Mahaperkasa, Maha Terpuji,
+الَّذِي لَهُ مُلْكُ السَّمَاوَاتِ وَالْأَرْضِ ۚ وَاللَّهُ عَلَىٰ كُلِّ شَيْءٍ شَهِيدٌ|Alladzi lahu mulkus samawati wal ardh, wallahu ’ala kulli syai-in syahid|yang memiliki kerajaan langit dan bumi. Dan Allah Maha Menyaksikan segala sesuatu.
+إِنَّ الَّذِينَ فَتَنُوا الْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ ثُمَّ لَمْ يَتُوبُوا فَلَهُمْ عَذَابُ جَهَنَّمَ وَلَهُمْ عَذَابُ الْحَرِيقِ|Innal ladzina fatanul mu’minina wal mu’minati tsumma lam yatubu falahum ’adzabu jahannama wa lahum ’adzabul hariq|Sesungguhnya orang-orang yang mendatangkan cobaan (bencana, membunuh, menyiksa) kepada orang-orang mukmin laki-laki dan perempuan, kemudian mereka tidak bertobat, maka mereka akan mendapat azab Jahanam dan mereka mendapat azab (neraka) yang membakar.
+إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ لَهُمْ جَنَّاتٌ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ ۚ ذَٰلِكَ الْفَوْزُ الْكَبِيرُ|Innal ladzina amanu wa ’amilush shalihati lahum jannatun tajri min tahtihal anhar, dzalikal fauzul kabir|Sungguh, orang-orang yang beriman dan mengerjakan kebajikan, bagi mereka surga-surga yang mengalir di bawahnya sungai-sungai. Itulah kemenangan yang agung.
+إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ|Inna bathsya rabbika lasyadid|Sesungguhnya azab Tuhanmu benar-benar keras.
+إِنَّهُ هُوَ يُبْدِئُ وَيُعِيدُ|Innahu huwa yubdi-u wa yu’id|Sungguh, Dialah yang memulai (penciptaan) dan menghidupkan (kembali).
+وَهُوَ الْغَفُورُ الْوَدُودُ|Wa huwal ghafurul wadud|Dan Dialah Yang Maha Pengampun, Maha Pengasih,
+ذُو الْعَرْشِ الْمَجِيدُ|Dzul ’arsyil majid|pemilik ‘Arsy, lagi Mahamulia,
+فَعَّالٌ لِّمَا يُرِيدُ|Fa’’alul lima yurid|Maha Melaksanakan terhadap apa yang Dia kehendaki.
+هَلْ أَتَاكَ حَدِيثُ الْجُنُودِ|Hal ataka haditsul junud|Sudahkah sampai kepadamu berita tentang bala tentara (kafir),
+فِرْعَوْنَ وَثَمُودَ|Fir’auna wa tsamud|(yaitu) Fir‘aun dan (kaum) Samud?
+بَلِ الَّذِينَ كَفَرُوا فِي تَكْذِيبٍ|Balil ladzina kafaru fi takdzib|Bahkan orang-orang kafir itu (terus-menerus) dalam pendustaan,
+وَاللَّهُ مِن وَرَائِهِم مُّحِيطٌ|Wallahu miw wara-ihim muhith|padahal Allah mengepung mereka dari belakang (tanpa mereka sadari).
+بَلْ هُوَ قُرْآنٌ مَّجِيدٌ|Bal huwa qur-anum majid|Bahkan (yang didustakan itu) ialah Al-Qur’an yang mulia,
+فِي لَوْحٍ مَّحْفُوظٍ|Fi lauhim mahfuzh|yang (tersimpan) dalam (tempat) yang terjaga (Lauh Mahfuz).
+@86|Ath-Thariq|الطارق|Menara Pengintai
+وَالسَّمَاءِ وَالطَّارِقِ|Was sama-i wath thariq|Demi langit dan yang datang pada malam hari,
+وَمَا أَدْرَاكَ مَا الطَّارِقُ|Wa ma adraka math thariq|dan tahukah kamu apakah yang datang pada malam hari itu?
+النَّجْمُ الثَّاقِبُ|An-najmuts tsaqib|(Yaitu) bintang yang cahayanya menembus.
+إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ|In kullu nafsil lamma ’alaiha hafizh|Setiap orang pasti ada penjaganya.
+فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ|Falyanzhuril insanu mimma khuliq|Maka hendaklah manusia memperhatikan dari apa dia diciptakan.
+خُلِقَ مِن مَّاءٍ دَافِقٍ|Khuliqa mim ma-in dafiq|Dia diciptakan dari air (mani) yang memancar,
+يَخْرُجُ مِن بَيْنِ الصُّلْبِ وَالتَّرَائِبِ|Yakhruju min bainish shulbi wat tara-ib|yang keluar dari antara tulang punggung (sulbi) dan tulang dada.
+إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ|Innahu ’ala raj’ihi laqadir|Sungguh, Dia (Allah) benar-benar kuasa untuk mengembalikannya (hidup setelah mati).
+يَوْمَ تُبْلَى السَّرَائِرُ|Yauma tublas sara-ir|Pada hari ketika dirahasiakan segala rahasia,
+فَمَا لَهُ مِن قُوَّةٍ وَلَا نَاصِرٍ|Fama lahu min quwwatiw wa la nashir|maka (manusia itu) tidak lagi mempunyai suatu kekuatan dan tidak (pula) ada penolong.
+وَالسَّمَاءِ ذَاتِ الرَّجْعِ|Was sama-i dzatir raj’|Demi langit yang mengandung hujan,
+وَالْأَرْضِ ذَاتِ الصَّدْعِ|Wal ardhi dzatish shad’|dan bumi yang mempunyai tumbuh-tumbuhan,
+إِنَّهُ لَقَوْلٌ فَصْلٌ|Innahu laqaulun fashl|sungguh, (Al-Qur’an) itu benar-benar firman yang memisahkan (antara yang hak dan yang batil),
+وَمَا هُوَ بِالْهَزْلِ|Wa ma huwa bil hazl|dan bukanlah sesuatu yang main-main.
+إِنَّهُمْ يَكِيدُونَ كَيْدًا|Innahum yakiduna kaida|Sungguh, mereka (orang kafir) merencanakan tipu daya yang jahat dengan sebenar-benarnya,
+وَأَكِيدُ كَيْدًا|Wa akidu kaida|dan Aku pun membuat rencana (pula) dengan sebenar-benarnya.
+فَمَهِّلِ الْكَافِرِينَ أَمْهِلْهُمْ رُوَيْدًا|Fa mahhilil kafirina amhilhum ruwaida|Karena itu berilah penangguhan kepada orang-orang kafir itu, yaitu berilah mereka penangguhan sebentar.
+@87|Al-A’la|الأعلى|Puncak Tertinggi
+سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى|Sabbihisma rabbikal a’la|Sucikanlah nama Tuhanmu Yang Mahatinggi,
+الَّذِي خَلَقَ فَسَوَّىٰ|Alladzi khalaqa fasawwa|yang menciptakan, lalu menyempurnakan (ciptaan-Nya),
+وَالَّذِي قَدَّرَ فَهَدَىٰ|Wal ladzi qaddara fahada|dan yang menentukan kadar (masing-masing) dan memberi petunjuk,
+وَالَّذِي أَخْرَجَ الْمَرْعَىٰ|Wal ladzi akhrajal mar’a|dan yang menumbuhkan rerumputan,
+فَجَعَلَهُ غُثَاءً أَحْوَىٰ|Fa ja’alahu ghutsa-an ahwa|lalu dijadikan-Nya (rumput-rumput) itu kering kehitam-hitaman.
+سَنُقْرِئُكَ فَلَا تَنسَىٰ|Sanuqri-uka fala tansa|Kami akan membacakan (Al-Qur’an) kepadamu (Muhammad) maka engkau tidak akan lupa,
+إِلَّا مَا شَاءَ اللَّهُ ۚ إِنَّهُ يَعْلَمُ الْجَهْرَ وَمَا يَخْفَىٰ|Illa ma sya-allah, innahu ya’lamul jahra wa ma yakhfa|kecuali jika Allah menghendaki. Sungguh, Dia mengetahui yang terang dan yang tersembunyi.
+وَنُيَسِّرُكَ لِلْيُسْرَىٰ|Wa nuyassiruka lilyusra|Dan Kami akan memudahkan bagimu ke jalan yang mudah,
+فَذَكِّرْ إِن نَّفَعَتِ الذِّكْرَىٰ|Fadzakkir in nafa’atidz dzikra|oleh karena itu berilah peringatan, jika peringatan itu bermanfaat,
+سَيَذَّكَّرُ مَن يَخْشَىٰ|Sayadzdzakkaru man yakhsya|orang yang takut (kepada Allah) akan mendapat pelajaran,
+وَيَتَجَنَّبُهَا الْأَشْقَى|Wa yatajannabuhal asyqa|dan orang-orang yang celaka (kafir) akan menjauhinya,
+الَّذِي يَصْلَى النَّارَ الْكُبْرَىٰ|Alladzi yashlan naral kubra|(yaitu) orang yang akan memasuki api yang besar (neraka),
+ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ|Tsumma la yamutu fiha wa la yahya|kemudian dia tidak mati di dalamnya dan tidak (pula) hidup.
+قَدْ أَفْلَحَ مَن تَزَكَّىٰ|Qad aflaha man tazakka|Sungguh beruntung orang yang menyucikan diri (dengan beriman),
+وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ|Wa dzakarasma rabbihi fashalla|dan mengingat nama Tuhannya, lalu dia salat.
+بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا|Bal tu’tsirunal hayatad dunya|Bahkan kamu (orang-orang kafir) memilih kehidupan dunia,
+وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ|Wal akhiratu khairuw wa abqa|padahal kehidupan akhirat itu lebih baik dan lebih kekal.
+إِنَّ هَٰذَا لَفِي الصُّحُفِ الْأُولَىٰ|Inna hadza lafish shuhufil ula|Sungguh, ini terdapat dalam kitab-kitab yang terdahulu,
+صُحُفِ إِبْرَاهِيمَ وَمُوسَىٰ|Shuhufi ibrahima wa musa|(yaitu) kitab-kitab Ibrahim dan Musa.
+@88|Al-Ghasyiyah|الغاشية|Hari Yang Meliputi
+هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ|Hal ataka haditsul ghasyiyah|Sudahkah sampai kepadamu berita tentang (hari Kiamat)?
+وُجُوهٌ يَوْمَئِذٍ خَاشِعَةٌ|Wujuhuy yaumaidzin khasyi’ah|Pada hari itu banyak wajah yang tertunduk terhina,
+عَامِلَةٌ نَّاصِبَةٌ|’Amilatun nashibah|(karena) bekerja keras lagi kelelahan,
+تَصْلَىٰ نَارًا حَامِيَةً|Tashla naran hamiyah|mereka memasuki api yang sangat panas (neraka),
+تُسْقَىٰ مِنْ عَيْنٍ آنِيَةٍ|Tusqa min ’ainin aniyah|diberi minum dari sumber mata air yang sangat panas.
+لَّيْسَ لَهُمْ طَعَامٌ إِلَّا مِن ضَرِيعٍ|Laisa lahum tha’amun illa min dhari’|Tidak ada makanan bagi mereka selain dari pohon yang berduri,
+لَّا يُسْمِنُ وَلَا يُغْنِي مِن جُوعٍ|La yusminu wa la yughni min ju’|yang tidak menggemukkan dan tidak pula menghilangkan lapar.
+وُجُوهٌ يَوْمَئِذٍ نَّاعِمَةٌ|Wujuhuy yaumaidzin na’imah|Pada hari itu banyak (pula) wajah yang berseri-seri,
+لِّسَعْيِهَا رَاضِيَةٌ|Lisa’yiha radhiyah|merasa senang karena usahanya (sendiri),
+فِي جَنَّةٍ عَالِيَةٍ|Fi jannatin ’aliyah|(mereka) dalam surga yang tinggi,
+لَّا تَسْمَعُ فِيهَا لَاغِيَةً|La tasma’u fiha laghiyah|di sana (kamu) tidak mendengar perkataan yang tidak berguna.
+فِيهَا عَيْنٌ جَارِيَةٌ|Fiha ’ainun jariyah|Di dalamnya ada mata air yang mengalir.
+فِيهَا سُرُرٌ مَّرْفُوعَةٌ|Fiha sururum marfu’ah|Di sana ada dipan-dipan yang ditinggikan,
+وَأَكْوَابٌ مَّوْضُوعَةٌ|Wa akwabum mawdhu’ah|dan gelas-gelas yang tersedia (di dekatnya),
+وَنَمَارِقُ مَصْفُوفَةٌ|Wa namariqu mashfufah|dan bantal-bantal sandaran yang tersusun,
+وَزَرَابِيُّ مَبْثُوثَةٌ|Wa zarabiyyu mabtsutsah|dan permadani-permadani yang terhampar.
+أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ|Afala yanzhuruna ilal ibili kaifa khuliqat|Maka tidakkah mereka memperhatikan unta, bagaimana diciptakan?
+وَإِلَى السَّمَاءِ كَيْفَ رُفِعَتْ|Wa ilas sama-i kaifa rufi’at|Dan langit, bagaimana ditinggikan?
+وَإِلَى الْجِبَالِ كَيْفَ نُصِبَتْ|Wa ilal jibali kaifa nushibat|Dan gunung-gunung, bagaimana ditegakkan?
+وَإِلَى الْأَرْضِ كَيْفَ سُطِحَتْ|Wa ilal ardhi kaifa suthihat|Dan bumi, bagaimana dihamparkan?
+فَذَكِّرْ إِنَّمَا أَنتَ مُذَكِّرٌ|Fadzakkir innama anta mudzakkir|Maka berilah peringatan, karena sesungguhnya engkau hanyalah pemberi peringatan.
+لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ|Lasta ’alaihim bimushaithir|Engkau bukanlah orang yang berkuasa atas mereka,
+إِلَّا مَن تَوَلَّىٰ وَكَفَرَ|Illa man tawalla wa kafar|kecuali orang yang berpaling dan kafir,
+فَيُعَذِّبُهُ اللَّهُ الْعَذَابَ الْأَكْبَرَ|Fayu’adzdzibuhullahul ’adzabal akbar|maka Allah akan mengazabnya dengan azab yang besar.
+إِنَّ إِلَيْنَا إِيَابَهُمْ|Inna ilaina iyabahum|Sungguh, kepada Kamilah mereka kembali,
+ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم|Tsumma inna ’alaina hisabahum|kemudian sesungguhnya Kamilah yang wajib menghisab mereka.
+@89|Al-Fajr|الفجر|Fajar Menyingsing
+وَالْفَجْرِ|Wal fajr|Demi fajar,
+وَلَيَالٍ عَشْرٍ|Wa layalin ’asyr|dan demi malam yang sepuluh,
+وَالشَّفْعِ وَالْوَتْرِ|Wasy syaf’i wal watr|dan demi yang genap dan yang ganjil,
+وَاللَّيْلِ إِذَا يَسْرِ|Wal laili idza yasr|dan demi malam apabila berlalu.
+هَلْ فِي ذَٰلِكَ قَسَمٌ لِّذِي حِجْرٍ|Hal fi dzalika qasamul lidzi hijr|Pada yang demikian itu terdapat sumpah (yang dapat diterima) oleh orang-orang yang berakal.
+أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ|Alam tara kaifa fa’ala rabbuka bi’ad|Tidakkah kamu memperhatikan bagaimana Tuhanmu berbuat terhadap (kaum) ‘Ad?
+إِرَمَ ذَاتِ الْعِمَادِ|Irama dzatil ’imad|(Yaitu) penduduk Iram (ibu kota kaum ‘Ad) yang mempunyai bangunan-bangunan tinggi,
+الَّتِي لَمْ يُخْلَقْ مِثْلُهَا فِي الْبِلَادِ|Allati lam yukhlaq mitsluha fil bilad|yang belum pernah dibangun (suatu kota) seperti itu di negeri-negeri lain,
+وَثَمُودَ الَّذِينَ جَابُوا الصَّخْرَ بِالْوَادِ|Wa tsamudal ladzina jabush shakhra bil wad|dan (kaum) Samud yang memotong batu-batu besar di lembah,
+وَفِرْعَوْنَ ذِي الْأَوْتَادِ|Wa fir’auna dzil autad|dan (juga) Fir‘aun yang mempunyai pasak-pasak (bangunan yang besar),
+الَّذِينَ طَغَوْا فِي الْبِلَادِ|Alladzina thaghau fil bilad|yang berbuat sewenang-wenang dalam negeri,
+فَأَكْثَرُوا فِيهَا الْفَسَادَ|Fa aktsaru fihal fasad|lalu banyak berbuat kerusakan dalam negeri itu,
+فَصَبَّ عَلَيْهِمْ رَبُّكَ سَوْطَ عَذَابٍ|Fashabba ’alaihim rabbuka sautha ’adzab|maka Tuhanmu menimpakan cemeti azab kepada mereka,
+إِنَّ رَبَّكَ لَبِالْمِرْصَادِ|Inna rabbaka labil mirshad|sesungguhnya Tuhanmu benar-benar mengawasi.
+فَأَمَّا الْإِنسَانُ إِذَا مَا ابْتَلَاهُ رَبُّهُ فَأَكْرَمَهُ وَنَعَّمَهُ فَيَقُولُ رَبِّي أَكْرَمَنِ|Fa amma insanu idza mabtalahu rabbuhu fa akramahu wa na’’amahu fa yaqulu rabbi akraman|Maka adapun manusia, apabila Tuhannya mengujinya lalu memuliakannya dan memberinya kesenangan, maka dia berkata, “Tuhanku telah memuliakanku.”
+وَأَمَّا إِذَا مَا ابْتَلَاهُ فَقَدَرَ عَلَيْهِ رِزْقَهُ فَيَقُولُ رَبِّي أَهَانَنِ|Wa amma idza mabtalahu fa qadara ’alaihi rizqahu fa yaqulu rabbi ahanan|Dan adapun apabila Tuhannya mengujinya lalu membatasi rezekinya, maka dia berkata, “Tuhanku telah menghinaku.”
+كَلَّا ۖ بَل لَّا تُكْرِمُونَ الْيَتِيمَ|Kalla bal la tukrimunal yatim|Sekali-kali tidak (demikian)! Sebenarnya kamu tidak memuliakan anak yatim,
+وَلَا تَحَاضُّونَ عَلَىٰ طَعَامِ الْمِسْكِينِ|Wa la tahadhdhuna ’ala tha’amil miskin|dan kamu tidak saling mengajak memberi makan orang miskin,
+وَتَأْكُلُونَ التُّرَاثَ أَكْلًا لَّمًّا|Wa ta’kulunat turatsa aklan lamma|dan kamu memakan harta warisan dengan cara mencampurbaurkan (yang halal dan yang haram),
+وَتُحِبُّونَ الْمَالَ حُبًّا جَمًّا|Wa tuhibbunal mala hubban jamma|dan kamu mencintai harta dengan kecintaan yang berlebihan.
+كَلَّا إِذَا دُكَّتِ الْأَرْضُ دَكًّا دَكًّا|Kalla idza dukkatil ardhu dakkan dakka|Sekali-kali tidak! Apabila bumi diguncangkan berturut-turut,
+وَجَاءَ رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا|Wa ja-a rabbuka wal malaku shaffan shaffa|dan datanglah Tuhanmu, dan malaikat berbaris-baris,
+وَجِيءَ يَوْمَئِذٍ بِجَهَنَّمَ ۚ يَوْمَئِذٍ يَتَذَكَّرُ الْإِنسَانُ وَأَنَّىٰ لَهُ الذِّكْرَىٰ|Wa ji-a yaumaidzim bijahannam, yaumaidziy yatadzakkarul insanu wa anna lahudz dzikra|dan pada hari itu diperlihatkan neraka Jahanam; pada hari itu sadarlah manusia, tetapi tidak berguna lagi baginya kesadaran itu.
+يَقُولُ يَا لَيْتَنِي قَدَّمْتُ لِحَيَاتِي|Yaqulu ya laitani qaddamtu lihayati|Dia berkata, “Alangkah baiknya sekiranya dahulu aku mengerjakan (kebajikan) untuk hidupku ini.”
+فَيَوْمَئِذٍ لَّا يُعَذِّبُ عَذَابَهُ أَحَدٌ|Fayaumaidzil la yu’adzdzibu ’adzabahu ahad|Maka pada hari itu tidak ada seorang pun yang mengazab seperti azab-Nya,
+وَلَا يُوثِقُ وَثَاقَهُ أَحَدٌ|Wa la yutsiqu watsaqahu ahad|dan tidak ada seorang pun yang mengikat seperti ikatan-Nya.
+يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ|Ya ayyatuhan nafsul muthma-innah|Wahai jiwa yang tenang!
+ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً|Irji’i ila rabbiki radhiyatam mardhiyyah|Kembalilah kepada Tuhanmu dengan hati yang puas lagi diridai-Nya.
+فَادْخُلِي فِي عِبَادِي|Fadkhuli fi ’ibadi|Maka masuklah ke dalam golongan hamba-hamba-Ku,
+وَادْخُلِي جَنَّتِي|Wadkhuli jannati|dan masuklah ke dalam surga-Ku.
+@90|Al-Balad|البلد|Kota Aman
+لَا أُقْسِمُ بِهَٰذَا الْبَلَدِ|La uqsimu bihadzal balad|Aku bersumpah dengan negeri (Mekah) ini,
+وَأَنتَ حِلٌّ بِهَٰذَا الْبَلَدِ|Wa anta hillum bihadzal balad|dan engkau (Muhammad) bertempat tinggal di negeri (Mekah) ini,
+وَوَالِدٍ وَمَا وَلَدَ|Wa walidiw wa ma walad|dan demi bapak dan anaknya.
+لَقَدْ خَلَقْنَا الْإِنسَانَ فِي كَبَدٍ|Laqad khalaqnal insana fi kabad|Sungguh, Kami telah menciptakan manusia berada dalam susah payah.
+أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ|Ayahsabu al lay yaqdira ’alaihi ahad|Apakah dia mengira bahwa tidak ada seorang pun yang berkuasa atasnya?
+يَقُولُ أَهْلَكْتُ مَالًا لُّبَدًا|Yaqulu ahlaktu malal lubada|Dia mengatakan, “Aku telah menghabiskan harta yang banyak.”
+أَيَحْسَبُ أَن لَّمْ يَرَهُ أَحَدٌ|Ayahsabu al lam yarahu ahad|Apakah dia mengira bahwa tidak ada seorang pun yang melihatnya?
+أَلَمْ نَجْعَل لَّهُ عَيْنَيْنِ|Alam naj’al lahu ’ainain|Bukankah Kami telah memberikan kepadanya dua mata,
+وَلِسَانًا وَشَفَتَيْنِ|Wa lisanaw wa syafatain|dan lidah dan sepasang bibir?
+وَهَدَيْنَاهُ النَّجْدَيْنِ|Wa hadainahun najdain|Dan Kami telah menunjukkan kepadanya dua jalan (kebaikan dan keburukan).
+فَلَا اقْتَحَمَ الْعَقَبَةَ|Fala qtahamal ’aqabah|Tetapi dia tidak menempuh jalan yang mendaki dan sukar.
+وَمَا أَدْرَاكَ مَا الْعَقَبَةُ|Wa ma adraka mal ’aqabah|Dan tahukah kamu apakah jalan yang mendaki dan sukar itu?
+فَكُّ رَقَبَةٍ|Fakku raqabah|(Yaitu) melepaskan perbudakan (hamba sahaya),
+أَوْ إِطْعَامٌ فِي يَوْمٍ ذِي مَسْغَبَةٍ|Au ith’amun fi yaumin dzi masghabah|atau memberi makan pada hari terjadi kelaparan,
+يَتِيمًا ذَا مَقْرَبَةٍ|Yatiman dza maqrabah|(kepada) anak yatim yang ada hubungan kerabat,
+أَوْ مِسْكِينًا ذَا مَتْرَبَةٍ|Au miskinan dza matrabah|atau kepada orang miskin yang sangat fakir.
+ثُمَّ كَانَ مِنَ الَّذِينَ آمَنُوا وَتَوَاصَوْا بِالصَّبْرِ وَتَوَاصَوْا بِالْمَرْحَمَةِ|Tsumma kana minal ladzina amanu wa tawashaw bish shabri wa tawashaw bil marhamah|Kemudian dia termasuk orang-orang yang beriman dan saling berpesan untuk bersabar dan saling berpesan untuk berkasih sayang.
+أُولَٰئِكَ أَصْحَابُ الْمَيْمَنَةِ|Ulaa-ika ashhabul maimanah|Mereka (orang-orang yang beriman dan saling berpesan itu) adalah golongan kanan.
+وَالَّذِينَ كَفَرُوا بِآيَاتِنَا هُمْ أَصْحَابُ الْمَشْأَمَةِ|Wal ladzina kafaru bi-ayatina hum ashhabul masy-amah|Dan orang-orang yang kafir kepada ayat-ayat Kami, mereka itu adalah golongan kiri.
+عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌ|’Alaihim narum mu’shadah|Mereka dalam neraka yang ditutup rapat.
+@91|Asy-Syams|الشمس|Siang Bersinar
+وَالشَّمْسِ وَضُحَاهَا|Wasy syamsi wa dhuhaha|Demi matahari dan sinarnya pada pagi hari,
+وَالْقَمَرِ إِذَا تَلَاهَا|Wal qamari idza talaha|demi bulan apabila mengiringinya,
+وَالنَّهَارِ إِذَا جَلَّاهَا|Wan nahari idza jallaha|demi siang apabila menampakkannya,
+وَاللَّيْلِ إِذَا يَغْشَاهَا|Wal laili idza yaghsyaha|demi malam apabila menutupinya (gelap gulita),
+وَالسَّمَاءِ وَمَا بَنَاهَا|Was sama-i wa ma banaha|demi langit dan pembinaannya,
+وَالْأَرْضِ وَمَا طَحَاهَا|Wal ardhi wa ma thahaha|demi bumi dan penghamparannya,
+وَنَفْسٍ وَمَا سَوَّاهَا|Wa nafsiw wa ma sawwaha|demi jiwa serta penyempurnaannya (ciptaannya),
+فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا|Fa alhamaha fujuraha wa taqwaha|maka Dia mengilhamkan kepadanya (jalan) kejahatan dan ketakwaannya,
+قَدْ أَفْلَحَ مَن زَكَّاهَا|Qad aflaha man zakkaha|sungguh beruntung orang yang menyucikannya (jiwa itu),
+وَقَدْ خَابَ مَن دَسَّاهَا|Wa qad khaba man dassaha|dan sungguh rugi orang yang mengotorinya.
+كَذَّبَتْ ثَمُودُ بِطَغْوَاهَا|Kadzdzabat tsamudu bithaghwaha|(Kaum) Samud telah mendustakan (rasulnya) karena mereka melampaui batas,
+إِذِ انبَعَثَ أَشْقَاهَا|Idzimba’atsa asyqaha|ketika orang yang paling celaka di antara mereka bangkit,
+فَقَالَ لَهُمْ رَسُولُ اللَّهِ نَاقَةَ اللَّهِ وَسُقْيَاهَا|Fa qala lahum rasulullahi naqatallahi wa suqyaha|lalu Rasul Allah (Saleh) berkata kepada mereka, “(Biarkanlah) unta betina Allah dan minumannya.”
+فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمْدَمَ عَلَيْهِمْ رَبُّهُم بِذَنبِهِمْ فَسَوَّاهَا|Fa kadzdzabuhu fa ’aqaruha fa damdama ’alaihim rabbuhum bidzambihim fa sawwaha|Maka mereka mendustakannya dan menyembelihnya, lalu Tuhan membinasakan mereka karena dosanya, lalu Dia meratakan mereka (dengan tanah),
+وَلَا يَخَافُ عُقْبَاهَا|Wa la yakhafu ’uqbaha|dan Dia tidak takut terhadap akibatnya.
+@92|Al-Lail|الليل|Malam Tenang
+وَاللَّيْلِ إِذَا يَغْشَىٰ|Wal laili idza yaghsya|Demi malam apabila menutupi (cahaya siang),
+وَالنَّهَارِ إِذَا تَجَلَّىٰ|Wan nahari idza tajalla|demi siang apabila terang benderang,
+وَمَا خَلَقَ الذَّكَرَ وَالْأُنثَىٰ|Wa ma khalaqadz dzakara wal untsa|dan demi penciptaan laki-laki dan perempuan,
+إِنَّ سَعْيَكُمْ لَشَتَّىٰ|Inna sa’yakum lasyatta|sungguh, usahamu memang beraneka macam.
+فَأَمَّا مَن أَعْطَىٰ وَاتَّقَىٰ|Fa amma man a’tha wattaqa|Maka adapun orang yang memberikan (hartanya di jalan Allah) dan bertakwa,
+وَصَدَّقَ بِالْحُسْنَىٰ|Wa shaddaqa bil husna|dan membenarkan adanya pahala yang terbaik (surga),
+فَسَنُيَسِّرُهُ لِلْيُسْرَىٰ|Fa sanuyassiruhu lilyusra|maka akan Kami mudahkan baginya jalan menuju kemudahan (kebahagiaan).
+وَأَمَّا مَن بَخِلَ وَاسْتَغْنَىٰ|Wa amma man bakhila wastaghna|Dan adapun orang yang kikir dan merasa dirinya cukup (tidak butuh pertolongan Allah),
+وَكَذَّبَ بِالْحُسْنَىٰ|Wa kadzdzaba bil husna|serta mendustakan pahala yang terbaik,
+فَسَنُيَسِّرُهُ لِلْعُسْرَىٰ|Fa sanuyassiruhu lil’usra|maka akan Kami sediakan baginya (jalan) menuju kesukaran (kesengsaraan).
+وَمَا يُغْنِي عَنْهُ مَالُهُ إِذَا تَرَدَّىٰ|Wa ma yughni ’anhu maluhu idza taradda|Dan hartanya tidak bermanfaat baginya apabila dia telah binasa.
+إِنَّ عَلَيْنَا لَلْهُدَىٰ|Inna ’alaina lalhuda|Sesungguhnya Kamilah yang memberi petunjuk,
+وَإِنَّ لَنَا لَلْآخِرَةَ وَالْأُولَىٰ|Wa inna lana lal akhirata wal ula|dan sesungguhnya milik Kamilah akhirat dan dunia.
+فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ|Fa andzartukum naran talazhzha|Maka Aku memperingatkan kamu dengan neraka yang menyala-nyala.
+لَا يَصْلَاهَا إِلَّا الْأَشْقَى|La yashlaha illal asyqa|Tidak ada yang masuk ke dalamnya kecuali orang yang paling celaka,
+الَّذِي كَذَّبَ وَتَوَلَّىٰ|Alladzi kadzdzaba wa tawalla|yang mendustakan (kebenaran) dan berpaling (dari iman).
+وَسَيُجَنَّبُهَا الْأَتْقَى|Wa sayujannabuhal atqa|Dan orang yang paling takwa akan dijauhkan darinya (neraka),
+الَّذِي يُؤْتِي مَالَهُ يَتَزَكَّىٰ|Alladzi yu’ti malahu yatazakka|yang menginfakkan hartanya (di jalan Allah) untuk menyucikan (dirinya),
+وَمَا لِأَحَدٍ عِندَهُ مِن نِّعْمَةٍ تُجْزَىٰ|Wa ma li-ahadin ’indahu min ni’matin tujza|dan tidak ada seorang pun memberikan suatu nikmat kepadanya yang harus dibalasnya,
+إِلَّا ابْتِغَاءَ وَجْهِ رَبِّهِ الْأَعْلَىٰ|Illabtigha-a wajhi rabbihil a’la|tetapi (dia memberikan itu semata-mata) karena mencari keridaan Tuhannya Yang Mahatinggi.
+وَلَسَوْفَ يَرْضَىٰ|Wa lasaufa yardha|Dan sungguh, kelak dia akan mendapat kepuasan.
+@93|Adh-Dhuha|الضحى|Pagi Cerah
+وَالضُّحَىٰ|Wadh dhuha|Demi waktu duha (ketika matahari naik sepenggalah),
+وَاللَّيْلِ إِذَا سَجَىٰ|Wal laili idza saja|dan demi malam apabila telah sunyi,
+مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ|Ma wadda’aka rabbuka wa ma qala|Tuhanmu tidak meninggalkan engkau (Muhammad) dan tidak (pula) membencimu,
+وَلَلْآخِرَةُ خَيْرٌ لَّكَ مِنَ الْأُولَىٰ|Wa lal akhiratu khairul laka minal ula|dan sungguh, akhirat itu lebih baik bagimu daripada yang permulaan (dunia).
+وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ|Wa lasaufa yu’thika rabbuka fatardha|Dan sungguh, kelak Tuhanmu pasti memberikan karunia-Nya kepadamu, sehingga engkau menjadi puas.
+أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ|Alam yajidka yatiman fa awa|Bukankah Dia mendapatimu sebagai seorang yatim, lalu Dia melindungimu?
+وَوَجَدَكَ ضَالًّا فَهَدَىٰ|Wa wajadaka dhallan fahada|Dan Dia mendapatimu sebagai seorang yang bingung, lalu Dia memberikan petunjuk,
+وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ|Wa wajadaka ’a-ilan fa aghna|dan Dia mendapatimu sebagai seorang yang kekurangan, lalu Dia memberikan kecukupan.
+فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ|Fa amma yatima fala taqhar|Maka terhadap anak yatim janganlah engkau berlaku sewenang-wenang.
+وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ|Wa amma sa-ila fala tanhar|Dan terhadap orang yang meminta-minta janganlah engkau menghardik(nya).
+وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ|Wa amma bini’mati rabbika fahaddits|Dan terhadap nikmat Tuhanmu, hendaklah engkau menyebut-nyebutnya (dengan bersyukur).
+@94|Al-Insyirah|الشرح|Hati Lapang
+أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ|Alam nasyrah laka shadrak|Bukankah Kami telah melapangkan dadamu (Muhammad)?
+وَوَضَعْنَا عَنكَ وِزْرَكَ|Wa wadha’na ’anka wizrak|dan Kami pun telah menurunkan bebanmu darimu,
+الَّذِي أَنقَضَ ظَهْرَكَ|Alladzi anqadha zhahrak|yang memberatkan punggungmu,
+وَرَفَعْنَا لَكَ ذِكْرَكَ|Wa rafa’na laka dzikrak|dan Kami tinggikan sebutan (nama)mu bagimu.
+فَإِنَّ مَعَ الْعُسْرِ يُسْرًا|Fa inna ma’al ’usri yusra|Maka sesungguhnya beserta kesulitan ada kemudahan,
+إِنَّ مَعَ الْعُسْرِ يُسْرًا|Inna ma’al ’usri yusra|sesungguhnya beserta kesulitan ada kemudahan.
+فَإِذَا فَرَغْتَ فَانصَبْ|Fa idza faraghta fanshab|Maka apabila engkau telah selesai (dari sesuatu urusan), tetaplah bekerja keras (untuk urusan yang lain),
+وَإِلَىٰ رَبِّكَ فَارْغَب|Wa ila rabbika farghab|dan hanya kepada Tuhanmulah engkau berharap.
+@96|Al-’Alaq|العلق|Gua Hira
+اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ|Iqra bismi rabbikal ladzi khalaq|Bacalah dengan (menyebut) nama Tuhanmu yang menciptakan,
+خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ|Khalaqal insana min ’alaq|Dia telah menciptakan manusia dari segumpal darah.
+اقْرَأْ وَرَبُّكَ الْأَكْرَمُ|Iqra wa rabbukal akram|Bacalah, dan Tuhanmulah Yang Mahamulia,
+الَّذِي عَلَّمَ بِالْقَلَمِ|Alladzi ’allama bil qalam|yang mengajar (manusia) dengan pena.
+عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ|’Allamal insana ma lam ya’lam|Dia mengajarkan manusia apa yang tidak diketahuinya.
+كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ|Kalla innal insana layathgha|Sekali-kali tidak! Sungguh, manusia itu benar-benar melampaui batas,
+أَن رَّآهُ اسْتَغْنَىٰ|Ar ra-ahustaghna|apabila dia melihat dirinya serba cukup.
+إِنَّ إِلَىٰ رَبِّكَ الرُّجْعَىٰ|Inna ila rabbikar ruj’a|Sungguh, hanya kepada Tuhanmulah tempat kembali(mu).
+أَرَأَيْتَ الَّذِي يَنْهَىٰ|Ara-aitalladzi yanha|Bagaimana pendapatmu tentang orang yang melarang,
+عَبْدًا إِذَا صَلَّىٰ|’Abdan idza shalla|seorang hamba ketika dia melaksanakan salat,
+أَرَأَيْتَ إِن كَانَ عَلَى الْهُدَىٰ|Ara-aita in kana ’alal huda|bagaimana pendapatmu jika dia (yang dilarang salat itu) berada di atas kebenaran (petunjuk),
+أَوْ أَمَرَ بِالتَّقْوَىٰ|Au amara bittaqwa|atau dia menyuruh bertakwa (kepada Allah)?
+أَرَأَيْتَ إِن كَذَّبَ وَتَوَلَّىٰ|Ara-aita in kadzdzaba wa tawalla|Bagaimana pendapatmu jika dia (yang melarang) itu mendustakan dan berpaling?
+أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ|Alam ya’lam bi-annallaha yara|Tidakkah dia mengetahui bahwa sesungguhnya Allah melihat (segala perbuatannya)?
+كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًا بِالنَّاصِيَةِ|Kalla la-il lam yantahi lanasfa’am bin nashiyah|Sekali-kali tidak! Sungguh, jika dia tidak berhenti (berbuat demikian) niscaya Kami tarik ubun-ubunnya,
+نَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍ|Nashiyatin kadzibatin khathi-ah|(yaitu) ubun-ubun orang yang berdusta lagi durhaka.
+فَلْيَدْعُ نَادِيَهُ|Falyad’u nadiyah|Maka biarlah dia memanggil golongannya (untuk menolongnya),
+سَنَدْعُ الزَّبَانِيَةَ|Sanad’uz zabaniyah|Kelak Kami akan memanggil Malaikat Zabaniyah (penjaga neraka),
+كَلَّا لَا تُطِعْهُ وَاسْجُدْ وَاقْتَرِب ۩|Kalla la tuthi’hu wasjud waqtarib|sekali-kali tidak! Janganlah engkau patuh kepadanya; dan sujudlah serta dekatkanlah (dirimu kepada Allah).
+@98|Al-Bayyinah|البينة|Pintu Bukti
+لَمْ يَكُنِ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ الْبَيِّنَةُ|Lam yakunil ladzina kafaru min ahlil kitabi wal musyrikina munfakkina hatta ta-tiyahumul bayyinah|Orang-orang kafir dari golongan Ahli Kitab dan orang-orang musyrik tidak akan meninggalkan (agamanya) sampai datang kepada mereka bukti yang nyata,
+رَسُولٌ مِّنَ اللَّهِ يَتْلُو صُحُفًا مُّطَهَّرَةً|Rasulum minallahi yatlu shuhufam muthahharah|(yaitu) seorang Rasul dari Allah (Muhammad) yang membacakan lembaran-lembaran yang suci (Al-Qur’an),
+فِيهَا كُتُبٌ قَيِّمَةٌ|Fiha kutubun qayyimah|di dalamnya terdapat (isi) kitab-kitab yang lurus.
+وَمَا تَفَرَّقَ الَّذِينَ أُوتُوا الْكِتَابَ إِلَّا مِن بَعْدِ مَا جَاءَتْهُمُ الْبَيِّنَةُ|Wa ma tafarraqal ladzina utul kitaba illa mim ba’di ma ja-athumul bayyinah|Dan tidaklah berpecah belah orang-orang yang diberi Kitab (kepada mereka) melainkan setelah datang kepada mereka bukti yang nyata.
+وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ حُنَفَاءَ وَيُقِيمُوا الصَّلَاةَ وَيُؤْتُوا الزَّكَاةَ ۚ وَذَٰلِكَ دِينُ الْقَيِّمَةِ|Wa ma umiru illa liya’budullaha mukhlishina lahud dina hunafa-a wa yuqimush shalata wa yu-tuz zakah, wa dzalika dinul qayyimah|Padahal mereka hanya disuruh menyembah Allah dengan ikhlas menaati-Nya semata-mata karena (menjalankan) agama, dan (juga) agar melaksanakan salat dan menunaikan zakat; dan yang demikian itulah agama yang lurus (benar).
+إِنَّ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ فِي نَارِ جَهَنَّمَ خَالِدِينَ فِيهَا ۚ أُولَٰئِكَ هُمْ شَرُّ الْبَرِيَّةِ|Innal ladzina kafaru min ahlil kitabi wal musyrikina fi nari jahannama khalidina fiha, ulaa-ika hum syarrul bariyyah|Sesungguhnya orang-orang yang kafir dari golongan Ahli Kitab dan orang-orang musyrik (akan masuk) ke neraka Jahanam; mereka kekal di dalamnya. Mereka itu adalah seburuk-buruk makhluk.
+إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَٰئِكَ هُمْ خَيْرُ الْبَرِيَّةِ|Innal ladzina amanu wa ’amilush shalihati ulaa-ika hum khairul bariyyah|Sesungguhnya orang-orang yang beriman dan mengerjakan kebajikan, mereka itu adalah sebaik-baik makhluk.
+جَزَاؤُهُمْ عِندَ رَبِّهِمْ جَنَّاتُ عَدْنٍ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ خَالِدِينَ فِيهَا أَبَدًا ۖ رَّضِيَ اللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ ۚ ذَٰلِكَ لِمَنْ خَشِيَ رَبَّهُ|Jazaa-uhum ’inda rabbihim jannatu ’adnin tajri min tahtihal anharu khalidina fiha abada, radhiyallahu ’anhum wa radhu ’anh, dzalika liman khasyiya rabbah|Balasan mereka di sisi Tuhan mereka ialah surga ‘Adn yang mengalir di bawahnya sungai-sungai; mereka kekal di dalamnya selama-lamanya. Allah rida kepada mereka dan mereka pun rida kepada-Nya. Demikian itu bagi orang yang takut kepada Tuhannya.
+@99|Az-Zalzalah|الزلزلة|Bumi Bergetar
+إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا|Idza zulzilatil ardhu zilzalaha|Apabila bumi diguncangkan dengan guncangannya (yang dahsyat),
+وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا|Wa akhrajatil ardhu atsqalaha|dan bumi telah mengeluarkan beban-beban (berat yang dikandung)nya,
+وَقَالَ الْإِنسَانُ مَا لَهَا|Wa qalal insanu ma laha|dan manusia bertanya, “Apa yang terjadi pada bumi ini?”
+يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا|Yaumaidzin tuhadditsu akhbaraha|Pada hari itu bumi menyampaikan beritanya,
+بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا|Bi-anna rabbaka auha laha|karena sesungguhnya Tuhanmu telah memerintahkan (yang demikian itu) kepadanya.
+يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِّيُرَوْا أَعْمَالَهُمْ|Yaumaidziy yashdurun nasu asytatal liyaraw a’malahum|Pada hari itu manusia keluar dari kuburnya dalam keadaan berkelompok-kelompok, untuk diperlihatkan kepada mereka (balasan) semua perbuatannya.
+فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ|Faman ya’mal mitsqala dzarratin khairay yarah|Maka barang siapa mengerjakan kebaikan seberat zarrah, niscaya dia akan melihat (balasan)nya,
+وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ|Wa may ya’mal mitsqala dzarratin syarray yarah|dan barang siapa mengerjakan kejahatan seberat zarrah, niscaya dia akan melihat (balasan)nya pula.
+@100|Al-’Adiyat|العاديات|Derap Kuda
+وَالْعَادِيَاتِ ضَبْحًا|Wal ’adiyati dhabha|Demi kuda perang yang berlari kencang terengah-engah,
+فَالْمُورِيَاتِ قَدْحًا|Fal muriyati qadha|dan kuda yang memercikkan bunga api (dengan pukulan kuku kakinya),
+فَالْمُغِيرَاتِ صُبْحًا|Fal mughirati shubha|dan kuda yang menyerang (dengan tiba-tiba) pada waktu pagi,
+فَأَثَرْنَ بِهِ نَقْعًا|Fa atsarna bihi naq’a|sehingga menerbangkan debu,
+فَوَسَطْنَ بِهِ جَمْعًا|Fa wasathna bihi jam’a|lalu menyerbu ke tengah-tengah kumpulan musuh.
+إِنَّ الْإِنسَانَ لِرَبِّهِ لَكَنُودٌ|Innal insana lirabbihi lakanud|Sungguh, manusia itu sangat ingkar (tidak berterima kasih) kepada Tuhannya,
+وَإِنَّهُ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ|Wa innahu ’ala dzalika lasyahid|dan sesungguhnya dia (manusia) menyaksikan (mengakui) keingkarannya,
+وَإِنَّهُ لِحُبِّ الْخَيْرِ لَشَدِيدٌ|Wa innahu lihubbil khairi lasyadid|dan sesungguhnya cintanya kepada harta benar-benar berlebihan.
+أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِي الْقُبُورِ|Afala ya’lamu idza bu’tsira ma fil qubur|Maka tidakkah dia mengetahui apabila apa yang ada di dalam kubur dikeluarkan,
+وَحُصِّلَ مَا فِي الصُّدُورِ|Wa hushshila ma fish shudur|dan apa yang tersimpan di dalam dada dilahirkan?
+إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌ|Inna rabbahum bihim yaumaidzil lakhabir|Sungguh, Tuhan mereka pada hari itu Maha Teliti terhadap keadaan mereka.
+@101|Al-Qari’ah|القارعة|Gunung Berhamburan
+الْقَارِعَةُ|Al-qari’ah|Hari Kiamat,
+مَا الْقَارِعَةُ|Mal qari’ah|apakah hari Kiamat itu?
+وَمَا أَدْرَاكَ مَا الْقَارِعَةُ|Wa ma adraka mal qari’ah|Dan tahukah kamu apakah hari Kiamat itu?
+يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ|Yauma yakunun nasu kalfarasyil mabtsuts|Pada hari itu manusia seperti laron yang beterbangan,
+وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنفُوشِ|Wa takunul jibalu kal’ihnil manfusy|dan gunung-gunung seperti bulu yang dihambur-hamburkan.
+فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ|Fa amma man tsaqulat mawazinuh|Maka adapun orang yang berat timbangan (kebaikannya),
+فَهُوَ فِي عِيشَةٍ رَّاضِيَةٍ|Fahuwa fi ’isyatir radhiyah|maka dia berada dalam kehidupan yang menyenangkan (memuaskan).
+وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ|Wa amma man khaffat mawazinuh|Dan adapun orang yang ringan timbangan (kebaikannya),
+فَأُمُّهُ هَاوِيَةٌ|Fa ummuhu hawiyah|maka tempat kembalinya Neraka Hawiyah.
+وَمَا أَدْرَاكَ مَا هِيَهْ|Wa ma adraka ma hiyah|Dan tahukah kamu apakah Neraka Hawiyah itu?
+نَارٌ حَامِيَةٌ|Narun hamiyah|(Yaitu) api yang sangat panas.
+@102|At-Takatsur|التكاثر|Bukit Harta
+أَلْهَاكُمُ التَّكَاثُرُ|Alhakumut takatsur|Bermegah-megahan telah melalaikan kamu,
+حَتَّىٰ زُرْتُمُ الْمَقَابِرَ|Hatta zurtumul maqabir|sampai kamu masuk ke dalam kubur.
+كَلَّا سَوْفَ تَعْلَمُونَ|Kalla saufa ta’lamun|Sekali-kali tidak! Kelak kamu akan mengetahui (akibat perbuatanmu itu),
+ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ|Tsumma kalla saufa ta’lamun|kemudian sekali-kali tidak! Kelak kamu akan mengetahui.
+كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ|Kalla lau ta’lamuna ’ilmal yaqin|Sekali-kali tidak! Sekiranya kamu mengetahui dengan pengetahuan yang yakin,
+لَتَرَوُنَّ الْجَحِيمَ|Latarawunnal jahim|niscaya kamu benar-benar akan melihat (neraka) Jahim,
+ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ|Tsumma latarawunnaha ’ainal yaqin|kemudian kamu benar-benar akan melihatnya dengan mata kepala sendiri.
+ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ|Tsumma latus-alunna yaumaidzin ’anin na’im|Kemudian, kamu pasti akan ditanya pada hari itu tentang kenikmatan (yang megah di dunia itu).
+@104|Al-Humazah|الهمزة|Lorong Pengumpat
+وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ|Wailul likulli humazatil lumazah|Celakalah bagi setiap pengumpat dan pencela,
+الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ|Alladzi jama’a malaw wa ’addadah|yang mengumpulkan harta dan menghitung-hitungnya,
+يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ|Yahsabu anna malahu akhladah|dia mengira bahwa hartanya itu dapat mengekalkannya.
+كَلَّا ۖ لَيُنبَذَنَّ فِي الْحُطَمَةِ|Kalla layunbadzanna fil huthamah|Sekali-kali tidak! Pasti dia akan dilemparkan ke dalam Huthamah.
+وَمَا أَدْرَاكَ مَا الْحُطَمَةُ|Wa ma adraka mal huthamah|Dan tahukah kamu apakah Huthamah itu?
+نَارُ اللَّهِ الْمُوقَدَةُ|Narullahil muqadah|(Yaitu) api (azab) Allah yang dinyalakan,
+الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ|Allati taththali’u ’alal af-idah|yang (membakar) sampai ke hati.
+إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ|Innaha ’alaihim mu’shadah|Sungguh, api itu ditutup rapat atas (diri) mereka,
+فِي عَمَدٍ مُّمَدَّدَةٍ|Fi ’amadim mumaddadah|(sedang mereka itu) diikat pada tiang-tiang yang panjang.
+@111|Al-Lahab|المسد|Api Menyala
+تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ|Tabbat yada abi lahabiw wa tabb|Binasalah kedua tangan Abu Lahab dan benar-benar binasa dia!
+مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ|Ma aghna ’anhu maluhu wa ma kasab|Tidaklah berguna baginya hartanya dan apa yang dia usahakan.
+سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ|Sayashla naran dzata lahab|Kelak dia akan masuk ke dalam api yang bergejolak (neraka).
+وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ|Wamra-atuhu hammalatal hathab|Dan (begitu pula) istrinya, pembawa kayu bakar (penyebar fitnah).
+فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ|Fi jidiha hablum mim masad|Di lehernya ada tali dari sabut yang dipintal.
+`;
+var NO={fatihah:1,ikhlas:112,asr:103,kautsar:108,nasr:110,nas:114,falaq:113,quraisy:106,kafirun:109,maun:107,fil:105,qadr:97,tin:95};
+var DECO={78:"🌌📜🌌📜🌌",79:"🌫️🌊🌫️🌊🌫️",80:"🛤️🌱🛤️🌱🛤️",81:"☀️🌌☀️🌌☀️",82:"🌠☁️🌠☁️🌠",83:"⚖️🛒⚖️🛒⚖️",84:"🌤️🌙🌤️🌙🌤️",85:"🌟🏯🌟🏯🌟",86:"⭐🔭⭐🔭⭐",87:"🏔️☁️🏔️☁️🏔️",88:"☁️🐪☁️🐪☁️",89:"🌅🕊️🌅🕊️🌅",90:"🏙️🕌🏙️🕌🏙️",91:"☀️🌙☀️🌙☀️",92:"🌙🌌🌙🌌🌙",93:"🌤️🌷🌤️🌷🌤️",94:"💖🌈💖🌈💖",96:"🏞️📖🏞️📖🏞️",98:"📜🚪📜🚪📜",99:"🌍🌋🌍🌋🌍",100:"🐎💨🐎💨🐎",101:"⛰️🍃⛰️🍃⛰️",102:"💰⛰️💰⛰️💰",104:"🏚️🕯️🏚️🕯️🏚️",111:"🔥🌵🔥🌵🔥"};
+(function(){
+  SURAHS.forEach(function(s){s.no=NO[s.id]});
+  var cur=null;
+  RAW.split("\n").forEach(function(line){
+    if(!line.trim())return;
+    if(line.charAt(0)==="@"){
+      var h=line.slice(1).split("|");
+      cur={id:"s"+h[0],no:+h[0],nama:h[1],arab:h[2],dunia:h[3],ayat:[]};
+      SURAHS.push(cur);
+    }else if(cur){
+      var p=line.split("|");
+      cur.ayat.push({a:p[0],l:p[1],t:p.slice(2).join("|")});
+    }
+  });
+  SURAHS.sort(function(x,y){if(x.no===1)return -1;if(y.no===1)return 1;return y.no-x.no});
+  SURAHS.forEach(function(s,i){
+    if(!s.c1){var hue=(i*47)%360;s.c1="hsl("+hue+",70%,88%)";s.c2="hsl("+hue+",58%,74%)"}
+    if(!s.deco)s.deco=DECO[s.no]||"🌟🌿🌟🌿🌟";
+    s.ayat.forEach(function(a,j){a.n=j+1});
+    var n=s.ayat.length,k=n<=8?1:Math.ceil(n/6),base=Math.floor(n/k),extra=n%k,from=0;
+    s.parts=[];
+    for(var q=0;q<k;q++){var size=base+(q<extra?1:0);s.parts.push({from:from,to:from+size});from+=size}
+  });
+  TIERS[TIERS.length-1][0]=SURAHS.length;
+})();
+var NEXT={},ALLV=[],ALLW=[];
+(function(){
+  var sv={},sw={};
+  SURAHS.forEach(function(s){
+    s.ayat.forEach(function(a,i){
+      if(!sv[a.a]){sv[a.a]=1;ALLV.push(a.a)}
+      a.a.split(/\s+/).forEach(function(w){if(!sw[w]){sw[w]=1;ALLW.push(w)}});
+      if(i+1<s.ayat.length){(NEXT[a.a]=NEXT[a.a]||{})[s.ayat[i+1].a]=1}
+    });
+  });
+})();
+var AVATARS=["🧒","👦","👧","🦊","🐱","🐼"];
+var OFFSETS=[0,36,62,36];
+var STAGES=["Belajar","Jembatan","Pintu","Gerbang","Setoran"];
+
+/* ---------- State ---------- */
+var KEY="surah-cilik-v1";
+var S={name:"",avatar:"🧒",done:{},parts:{},openAll:false,sound:true,seal:true};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")S=Object.assign(S,p)}}catch(e){}
+if(!S.done||typeof S.done!=="object")S.done={};
+if(!S.parts||typeof S.parts!=="object")S.parts={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+var app=document.getElementById("app");
+var view="home",run=null,resetArmed=false,toastTimer=0;
+
+/* ---------- Helpers ---------- */
+function $(s,el){return (el||document).querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function choice(a){return a[Math.floor(Math.random()*a.length)]}
+function strip(w){return w.replace(/[ً-ٰٟۖ-ۭـ]/g,"")}
+function doneCount(){return SURAHS.filter(function(s){return S.done[s.id]}).length}
+function starsHtml(n){return "★".repeat(n)+'<span class="off">'+"★".repeat(3-n)+"</span>"}
+
+var ac=null;
+function tone(kind){
+  if(!S.sound)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    var seq=kind==="ok"?[[660,.09],[880,.12]]:kind==="bad"?[[220,.2]]:kind==="win"?[[523,.1],[659,.1],[784,.1],[1047,.24]]:[[440,.05]];
+    var t=ac.currentTime;
+    seq.forEach(function(n){
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.type=kind==="bad"?"triangle":"sine";o.frequency.value=n[0];
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]);
+      o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+n[1]+.02);t+=n[1];
+    });
+  }catch(e){}
+}
+function say(msg,kind){
+  var t=$("#toast");t.textContent=msg;t.className="toast on "+(kind||"");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className="toast "+(kind||"")},1700);
+}
+function confetti(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
+  var em=["⭐","✨","🎉","🌟"];
+  for(var i=0;i<28;i++){
+    var s=document.createElement("span");s.textContent=em[i%4];
+    s.style.left=(Math.random()*100)+"%";s.style.animationDelay=(Math.random()*.6)+"s";
+    s.style.fontSize=(16+Math.random()*16)+"px";box.appendChild(s);
+  }
+  document.body.appendChild(box);setTimeout(function(){box.remove()},3300);
+}
+
+/* ---------- Progress helpers (surah = world, bagian = part of a world) ---------- */
+var pickI=null;
+function partStars(s,p){return (S.parts[s.id]&&S.parts[s.id][p])||S.done[s.id]||0}
+function surahUnlocked(i){return i===0||S.openAll||!!S.done[SURAHS[i].id]||!!S.done[SURAHS[i-1].id]}
+function partUnlocked(i,p){return p===0||S.openAll||partStars(SURAHS[i],p-1)>0}
+function firstOpenPart(s){for(var p=0;p<s.parts.length;p++)if(!partStars(s,p))return p;return 0}
+function rangeTxt(s,p){var pt=s.parts[p];return pt.from+1===pt.to?String(pt.to):(pt.from+1)+"–"+pt.to}
+
+/* ---------- Render ---------- */
+function render(){
+  if(!S.name)return renderWelcome();
+  if(view==="level"&&run)return renderLevel();
+  if(view==="done"&&run)return renderDone();
+  if(view==="surah"&&pickI!==null)return renderSurah();
+  view="home";renderHome();
+}
+function renderWelcome(){
+  app.innerHTML='<section class="card welcome">'+
+    '<div class="logo" aria-hidden="true">🗺️</div>'+
+    '<h1>Petualangan Surah Cilik</h1>'+
+    '<p class="hint">Mulai dari Al-Fatihah, lalu jelajahi seluruh Juz 30 dari An-Nas sampai An-Naba’. Hafalkan tiap surah untuk membuka dunia berikutnya dan naik level!</p>'+
+    '<label for="nm">Siapa namamu?</label>'+
+    '<input id="nm" maxlength="16" autocomplete="off" placeholder="Tulis namamu di sini">'+
+    '<div class="avatars" role="radiogroup" aria-label="Pilih karakter">'+
+    AVATARS.map(function(a){return '<button class="av'+(a===S.avatar?" on":"")+'" role="radio" aria-checked="'+(a===S.avatar)+'" data-act="av" data-v="'+a+'">'+a+'</button>'}).join("")+
+    '</div>'+
+    '<button class="btn sun" data-act="start">Mulai Petualangan</button></section>';
+}
+
+/* ---------- Home map ---------- */
+function renderHome(){
+  var done=doneCount(),total=SURAHS.length;
+  var stars=0;for(var k in S.done)stars+=S.done[k]||0;
+  var cur=SURAHS.findIndex(function(s){return !S.done[s.id]});
+  var lvl=done>=total?"Tamat":"Level "+(done+1);
+  var nodes=SURAHS.map(function(s,i){
+    var unlocked=surahUnlocked(i);
+    var d=S.done[s.id]||0,isCur=i===cur;
+    var np=s.parts.length,pd=0;for(var p=0;p<np;p++)if(partStars(s,p))pd++;
+    var cls="node"+(d?" fin":"")+(isCur?" cur":"")+(!unlocked?" lock":"");
+    var badge=!unlocked?"🔒":d?"✓":isCur?S.avatar:(i+1);
+    var meta="QS "+s.no+" · "+s.ayat.length+" ayat"+(np>1?" · "+pd+"/"+np+" bagian":"")+" · "+s.dunia;
+    var head=i===1?'<div class="sect">Juz 30 · dimulai dari surah terpendek</div>':"";
+    return head+'<button class="'+cls+'" style="--off:'+OFFSETS[i%OFFSETS.length]+'px" data-act="'+(unlocked?"open-surah":"locked")+'" data-i="'+i+'" aria-label="Dunia '+(i+1)+': surah '+s.nama+(unlocked?"":", terkunci")+'">'+
+      '<span class="badge">'+badge+'</span>'+
+      '<span class="txt"><span class="ar" lang="ar">'+s.arab+'</span><div class="nm">'+(i+1)+'. '+s.nama+'</div><div class="meta">'+meta+'</div></span>'+
+      '<span class="st" aria-label="'+d+' dari 3 bintang">'+starsHtml(d)+'</span></button>';
+  }).join("");
+  var cont=cur>=0?'<button class="btn sun wide" data-act="continue">Lanjutkan: '+SURAHS[cur].nama+(SURAHS[cur].parts.length>1?" · bagian "+(firstOpenPart(SURAHS[cur])+1):"")+'</button>':"";
+  app.innerHTML=
+    '<section class="card me"><div class="big" aria-hidden="true">'+S.avatar+'</div><div class="info">'+
+    '<h2>Halo, '+esc(S.name)+'!</h2>'+
+    '<div class="lv">'+lvl+' · '+titleFor(done)+'</div>'+
+    '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'"><i style="width:'+(done/total*100)+'%"></i></div>'+
+    '<div class="small">'+done+' dari '+total+' surah sudah hafal · ⭐ '+stars+'</div></div></section>'+cont+
+    '<div class="trail">'+nodes+'</div>'+
+    '<details class="card parent-panel"><summary>Untuk Ayah, Bunda, dan Guru</summary><div class="body">'+
+    '<p>Surah yang panjang dipecah menjadi beberapa bagian (sekitar 5–6 ayat) supaya mudah dihafal. Setiap bagian melewati lima pos: belajar, jembatan (urutan ayat), pintu (kata yang hilang), gerbang (ayat berikutnya), lalu setoran hafalan ke orang dewasa. Level naik setelah semua bagian sebuah surah selesai. Game ini tidak bisa mendengar bacaan, jadi pos terakhir sengaja dipegang orang dewasa.</p>'+
+    '<label><input type="checkbox" id="opt-seal"'+(S.seal?" checked":"")+'> Wajib segel orang dewasa di pos terakhir (disarankan)</label>'+
+    '<label><input type="checkbox" id="opt-open"'+(S.openAll?" checked":"")+'> Buka semua dunia (urutan bebas, tanpa kunci)</label>'+
+    '<label><input type="checkbox" id="opt-sound"'+(S.sound?" checked":"")+'> Suara efek</label>'+
+    '<button class="btn ghost small" data-act="reset">Hapus semua progres</button>'+
+    '<p class="note">Teks ayat, transliterasi, dan terjemahan dibuat untuk belajar awal dan belum diperiksa oleh guru. Mohon cocokkan dengan mushaf dan guru ngaji sebelum dipakai sebagai acuan bacaan.</p>'+
+    '</div></details>';
+}
+
+/* ---------- Surah screen (list of bagian) ---------- */
+function openSurah(i){
+  var s=SURAHS[i];
+  if(s.parts.length===1){playPart(i,0);return}
+  pickI=i;view="surah";run=null;render();window.scrollTo(0,0);
+}
+function renderSurah(){
+  var s=SURAHS[pickI],fo=firstOpenPart(s);
+  var items=s.parts.map(function(pt,p){
+    var st=partStars(s,p),ok=partUnlocked(pickI,p);
+    var cls="node"+(st?" fin":"")+(!st&&ok&&p===fo?" cur":"")+(!ok?" lock":"");
+    var badge=!ok?"🔒":st?"✓":(p+1);
+    return '<button class="'+cls+'" style="--off:0px" data-act="'+(ok?"play-part":"locked-part")+'" data-i="'+pickI+'" data-p="'+p+'" aria-label="Bagian '+(p+1)+', ayat '+rangeTxt(s,p)+(ok?"":", terkunci")+'">'+
+      '<span class="badge">'+badge+'</span>'+
+      '<span class="txt"><div class="nm">Bagian '+(p+1)+'</div><div class="meta">Ayat '+rangeTxt(s,p)+' · '+(pt.to-pt.from)+' ayat</div></span>'+
+      '<span class="st" aria-label="'+st+' dari 3 bintang">'+starsHtml(st)+'</span></button>';
+  }).join("");
+  app.innerHTML=
+    '<div class="topbar"><button class="btn ghost small" data-act="home">← Peta</button></div>'+
+    '<section class="scene" style="--c1:'+s.c1+';--c2:'+s.c2+'"><div class="scenery" aria-hidden="true">'+s.deco+'</div>'+
+    '<div class="lvl-title"><div class="ar" lang="ar">'+s.arab+'</div><div class="nm">'+s.nama+'</div><div class="bm">'+s.dunia+' · '+s.ayat.length+' ayat · '+s.parts.length+' bagian</div></div></section>'+
+    '<p class="hint">Selesaikan semua bagian untuk menamatkan surah ini.</p>'+
+    '<div class="trail">'+items+'</div>';
+}
+
+/* ---------- Level flow ---------- */
+function playPart(i,p){
+  var s=SURAHS[i],pt=s.parts[p];
+  run={i:i,p:p,s:s,v:s.ayat.slice(pt.from,pt.to),stage:0,hearts:3,mistakes:0,learnIdx:0,viewAll:false,locked:false};
+  view="level";render();window.scrollTo(0,0);
+}
+function renderLevel(){
+  var s=run.s,np=s.parts.length;
+  var info=np>1?"Bagian "+(run.p+1)+" dari "+np+" · ayat "+rangeTxt(s,run.p):s.ayat.length+" ayat";
+  app.innerHTML=
+    '<div class="topbar"><button class="btn ghost small" data-act="home">← Peta</button><div class="hearts" id="hearts"></div></div>'+
+    '<section class="scene" style="--c1:'+s.c1+';--c2:'+s.c2+'">'+
+    '<div class="scenery" aria-hidden="true">'+s.deco+'</div>'+
+    '<div class="lvl-title"><div class="ar" lang="ar">'+s.arab+'</div><div class="nm">'+s.nama+'</div><div class="bm">'+s.dunia+' · '+info+'</div></div>'+
+    '<div class="track" aria-label="Perjalanan: pos '+(run.stage+1)+' dari 5">'+
+    STAGES.map(function(n,i){return '<div class="flag" style="left:'+(8+i*21)+'%"><i>'+(i+1)+'</i>'+n+'</div>'}).join("")+
+    '<div class="hero" id="hero" aria-hidden="true"><span>'+S.avatar+'</span></div></div></section>'+
+    '<section class="card stage" id="stage"></section>';
+  paintStage();
+}
+function paintHearts(){
+  var h=$("#hearts");if(!h)return;
+  h.innerHTML="❤️".repeat(Math.max(0,run.hearts))+"🤍".repeat(3-Math.max(0,run.hearts));
+  h.setAttribute("aria-label","Nyawa tersisa "+run.hearts);
+}
+function paintStage(){
+  var st=$("#stage");if(!st)return;
+  var hero=$("#hero");if(hero)hero.style.left=(8+run.stage*21)+"%";
+  document.querySelectorAll(".flag").forEach(function(f,i){f.classList.toggle("on",i<=run.stage)});
+  paintHearts();
+  var fn=[stageLearn,stageBridge,stageDoor,stageGate,stageSeal][run.stage];
+  st.innerHTML=fn();
+  if(run.stage===4)bindSeal();
+}
+function enterStage(k){
+  run.stage=k;run.locked=false;
+  if(k===1)initBridge();
+  if(k===2){initDoor();if(!run.d.qs.length){enterStage(3);return}}
+  if(k===3)initGate();
+  paintStage();window.scrollTo(0,0);
+}
+function ayatBlock(a){
+  return '<div class="ayat"><span class="no">'+a.n+'</span><div class="ar" lang="ar">'+a.a+'</div><div class="lat">'+a.l+'</div><div class="id">'+a.t+'</div></div>';
+}
+function miss(){
+  run.hearts--;run.mistakes++;tone("bad");paintHearts();
+  if(run.hearts<=0){showRetry();return true}
+  say("Hampir! Coba lagi ya, kamu pasti bisa 💪","bad");return false;
+}
+function showRetry(){
+  run.locked=false;
+  $("#stage").innerHTML='<div class="retry"><div class="big" aria-hidden="true">🌙</div><h2>Hampir berhasil!</h2><p class="hint">Nyawamu habis. Yuk baca '+(run.s.parts.length>1?"bagian ini dari surah ":"surah ")+run.s.nama+' sekali lagi, lalu coba lagi.</p><button class="btn sun" data-act="retry">Belajar lagi</button></div>';
+}
+
+/* Stage 0: learn */
+function stageLearn(){
+  var v=run.v,n=v.length,total=run.s.ayat.length;
+  if(run.viewAll){
+    return '<h2>Baca semua ayat</h2><p class="hint">Baca pelan-pelan dengan suara keras. Ulangi tiga kali, ya.</p>'+
+      '<div class="all">'+v.map(function(a){return ayatBlock(a)}).join("")+'</div>'+
+      '<div class="row"><button class="btn ghost" data-act="one">Satu per satu</button><button class="btn sun" data-act="go1">Mulai Petualangan →</button></div>';
+  }
+  var a=v[run.learnIdx];
+  var dots=v.map(function(x,i){return '<i class="'+(i===run.learnIdx?"on":"")+'"></i>'}).join("");
+  return '<div class="step">Ayat ke-'+a.n+' dari '+total+'</div>'+ayatBlock(a)+
+    '<div class="dots" aria-hidden="true">'+dots+'</div>'+
+    '<div class="row"><button class="btn ghost" data-act="prev"'+(run.learnIdx===0?" disabled":"")+'>← Kembali</button>'+
+    '<button class="btn" data-act="next">'+(run.learnIdx===n-1?"Baca semua →":"Lanjut →")+'</button></div>'+
+    '<button class="link" data-act="all">Lihat semua ayat sekaligus</button>';
+}
+
+/* Stage 1: bridge (put verses in order) */
+function initBridge(){
+  var v=run.v,n=v.length,ids=[],order,tries=0;
+  for(var i=0;i<n;i++)ids.push(i);
+  do{order=shuffle(ids);tries++}while(tries<8&&n>1&&order.every(function(id,i){return v[id].a===v[i].a}));
+  run.b={order:order,placed:[]};
+}
+function stageBridge(){
+  var v=run.v,b=run.b;
+  var slots=v.map(function(a,i){
+    if(i<b.placed.length)return '<div class="slot ok"><span class="no">'+v[i].n+'</span><span class="ar" lang="ar">'+v[b.placed[i]].a+'</span></div>';
+    return '<div class="slot'+(i===b.placed.length?" next":"")+'"><span class="no">'+v[i].n+'</span><span class="ph">'+(i===b.placed.length?"Ayat ke-"+v[i].n+" yang mana ya?":"")+'</span></div>';
+  }).join("");
+  var tiles=b.order.filter(function(id){return b.placed.indexOf(id)<0}).map(function(id){
+    return '<button class="tile" data-act="bridge-pick" data-id="'+id+'"><span class="ar" lang="ar">'+v[id].a+'</span><span class="lat">'+v[id].l+'</span></button>';
+  }).join("");
+  return '<h2>Jembatan Batu</h2><p class="hint">Ketuk ayat sesuai urutannya di dalam surah. Ayat yang tepat menjadi batu jembatan.</p>'+
+    '<div class="slots">'+slots+'</div>'+(tiles?'<div class="tiles">'+tiles+'</div>':"");
+}
+function bridgePick(t){
+  var id=+t.dataset.id,v=run.v,b=run.b;
+  if(v[id].a===v[b.placed.length].a){
+    tone("ok");b.placed.push(id);
+    if(b.placed.length===v.length){
+      say("Jembatan selesai! ⭐","ok");paintStage();run.locked=true;
+      setTimeout(function(){if(run&&run.stage===1)enterStage(2)},1000);
+    }else paintStage();
+  }else{
+    if(!miss()){t.classList.add("shake");setTimeout(function(){t.classList.remove("shake")},450)}
+  }
+}
+
+/* Stage 2: door (fill the missing word) */
+function initDoor(){
+  var s=run.s,v=run.v;
+  var idx=[];v.forEach(function(a,i){if(a.a.split(/\s+/).length>=2)idx.push(i)});
+  var pick=shuffle(idx).slice(0,Math.min(4,idx.length)).sort(function(a,b){return a-b});
+  var own=[];
+  s.ayat.forEach(function(a){a.a.split(/\s+/).forEach(function(w){own.push(w)})});
+  var qs=pick.map(function(i){
+    var words=v[i].a.split(/\s+/);
+    var all=words.map(function(w,k){return k});
+    var cand=all.filter(function(k){return strip(words[k]).length>=3});
+    var bi=choice(cand.length?cand:all),ans=words[bi],bad=[];
+    [own,ALLW].forEach(function(src){
+      shuffle(src).forEach(function(w){
+        if(bad.length<2&&strip(w)!==strip(ans)&&!bad.some(function(b){return strip(b)===strip(w)}))bad.push(w);
+      });
+    });
+    return {i:i,words:words,bi:bi,ans:ans,opts:shuffle([ans].concat(bad)),wrong:[],done:false};
+  });
+  run.d={qs:qs,qi:0};
+}
+function stageDoor(){
+  var d=run.d,q=d.qs[d.qi];
+  var sent=q.words.map(function(w,k){
+    return k===q.bi?(q.done?'<span class="fill">'+w+'</span>':'<span class="blank">؟؟؟</span>'):w;
+  }).join(" ");
+  var opts=q.opts.map(function(w,i){
+    var bad=q.wrong.indexOf(i)>=0;
+    return '<button class="opt'+(bad?" wrong":"")+(q.done&&w===q.ans?" right":"")+'" data-act="door-pick" data-v="'+i+'" lang="ar"'+(q.done||bad?" disabled":"")+'>'+w+'</button>';
+  }).join("");
+  return '<h2>Pintu Rahasia</h2><div class="step">Pintu '+(d.qi+1)+' dari '+d.qs.length+'</div>'+
+    '<p class="hint">Ada satu kata yang hilang. Ketuk kata yang tepat untuk membuka pintu.</p>'+
+    '<div class="ayat"><div class="ar" lang="ar">'+sent+'</div><div class="id">'+run.v[q.i].t+'</div></div>'+
+    '<div class="opts">'+opts+'</div>';
+}
+function doorPick(t){
+  var d=run.d,q=d.qs[d.qi],v=+t.dataset.v;
+  if(q.opts[v]===q.ans){
+    tone("ok");say("Masyaallah, benar! ⭐","ok");q.done=true;run.locked=true;paintStage();
+    setTimeout(function(){
+      if(!run||run.stage!==2)return;
+      run.locked=false;d.qi++;
+      if(d.qi>=d.qs.length)enterStage(3);else paintStage();
+    },900);
+  }else{
+    q.wrong.push(v);t.disabled=true;t.classList.add("wrong");
+    miss();
+  }
+}
+
+/* Stage 3: gate (what comes next, text only) */
+function distract(ans,banned,s){
+  var L=strip(ans).length,seen={},c=[];
+  function add(src,bonus){
+    src.forEach(function(t){
+      if(banned[t]||seen[t])return;seen[t]=1;
+      c.push({t:t,sc:Math.abs(strip(t).length-L)+Math.random()*8+bonus});
+    });
+  }
+  add(s.ayat.map(function(x){return x.a}),-4);
+  add(ALLV,0);
+  c.sort(function(x,y){return x.sc-y.sc});
+  return c.slice(0,2).map(function(x){return x.t});
+}
+function initGate(){
+  var s=run.s,v=run.v,start=v[0].n-1,rest=[];
+  for(var i=1;i<v.length;i++)rest.push(i);
+  var chosen=shuffle(rest).slice(0,Math.min(4,rest.length)).sort(function(a,b){return a-b});
+  var qs=[0].concat(chosen).map(function(k){
+    var ans=v[k].a;
+    var prev=k>0?v[k-1]:(start>0?s.ayat[start-1]:null);
+    var banned={};banned[ans]=1;
+    if(prev&&NEXT[prev.a])for(var t in NEXT[prev.a])banned[t]=1;
+    return {k:k,ans:ans,prev:prev,opts:shuffle([ans].concat(distract(ans,banned,s))),wrong:[],done:false};
+  });
+  run.g={qs:qs,qi:0};
+}
+function stageGate(){
+  var g=run.g,q=g.qs[g.qi],s=run.s;
+  var prompt=q.prev
+    ? '<div class="prev"><div class="lbl">Ayat ke-'+q.prev.n+'</div><div class="ar" lang="ar">'+q.prev.a+'</div></div><p class="hint">Apa ayat berikutnya?</p>'
+    : '<div class="quote">Ayat pertama surah '+s.nama+' artinya: “'+s.ayat[0].t.replace(/[“”]/g,"")+'”</div>';
+  var opts=q.opts.map(function(t,i){
+    var bad=q.wrong.indexOf(i)>=0;
+    return '<button class="opt'+(bad?" wrong":"")+(q.done&&t===q.ans?" right":"")+'" data-act="gate-pick" data-v="'+i+'" lang="ar"'+(q.done||bad?" disabled":"")+'>'+t+'</button>';
+  }).join("");
+  return '<h2>Gerbang Cahaya</h2><div class="step">Gerbang '+(g.qi+1)+' dari '+g.qs.length+'</div>'+prompt+'<div class="opts long">'+opts+'</div>';
+}
+function gatePick(t){
+  var g=run.g,q=g.qs[g.qi],v=+t.dataset.v;
+  if(q.opts[v]===q.ans){
+    tone("ok");say("Benar sekali! ✨","ok");q.done=true;run.locked=true;paintStage();
+    setTimeout(function(){
+      if(!run||run.stage!==3)return;
+      run.locked=false;g.qi++;
+      if(g.qi>=g.qs.length)enterStage(4);else paintStage();
+    },900);
+  }else{
+    q.wrong.push(v);t.disabled=true;t.classList.add("wrong");
+    miss();
+  }
+}
+
+/* Stage 4: recitation seal (held by a grown-up) */
+function stageSeal(){
+  var s=run.s,np=s.parts.length;
+  var list=run.v.map(function(a){
+    return '<button class="peek" data-act="peek" aria-label="Intip ayat '+a.n+'"><span class="no">'+a.n+'</span><span class="ar" lang="ar">'+a.a+'</span></button>';
+  }).join("");
+  var gate=S.seal
+    ? '<div class="seal-box"><p class="parent">Untuk Ayah, Bunda, atau Guru: dengarkan ananda membaca '+(np>1?"bagian ini":"surah ini")+' dari hafalan. Jika sudah lancar, tahan tombol di bawah sampai penuh.</p><button class="seal" id="seal"><span class="fill" id="sealfill"></span><span class="lbl">Tahan untuk menyegel</span></button></div>'
+    : '<button class="btn sun" data-act="finish">Aku sudah hafal! Selesai</button>';
+  return '<h2>Setoran Hafalan</h2><p class="hint">Jangan lihat layar, lalu bacalah surah '+s.nama+(np>1?" ayat "+rangeTxt(s,run.p):"")+' dengan suara keras. Kalau lupa, ketuk ayat untuk mengintip.</p>'+
+    '<div class="peeks">'+list+'</div>'+gate;
+}
+var holdOn=false,holdStart=0,holdRaf=0;
+function holdBegin(){
+  var fill=$("#sealfill");if(!fill||holdOn)return;
+  holdOn=true;holdStart=performance.now();
+  (function tick(){
+    var p=Math.min(1,(performance.now()-holdStart)/1500);
+    fill.style.width=(p*100)+"%";
+    if(p>=1)holdEnd(true);else holdRaf=requestAnimationFrame(tick);
+  })();
+}
+function holdEnd(ok){
+  if(!holdOn)return;
+  holdOn=false;cancelAnimationFrame(holdRaf);
+  if(ok){completeLevel()}else{var f=$("#sealfill");if(f)f.style.width="0%"}
+}
+function bindSeal(){
+  var b=$("#seal");if(!b)return;
+  var down=function(e){
+    if(e.type==="keydown"&&(e.repeat||(e.key!==" "&&e.key!=="Enter")))return;
+    if(e.cancelable)e.preventDefault();
+    holdBegin();
+  };
+  var up=function(){holdEnd(false)};
+  b.addEventListener("pointerdown",down);b.addEventListener("keydown",down);
+  ["pointerup","pointerleave","pointercancel","keyup","blur"].forEach(function(ev){b.addEventListener(ev,up)});
+  b.addEventListener("contextmenu",function(e){e.preventDefault()});
+}
+
+/* Finish a bagian; the surah is done when every bagian has stars */
+function completeLevel(){
+  if(!run||view==="done")return;
+  var s=run.s,np=s.parts.length,m=run.mistakes,stars=m<=1?3:m<=4?2:1;
+  var wasDone=!!S.done[s.id];
+  var prev=partStars(s,run.p);
+  var arr=[];for(var q=0;q<np;q++)arr.push(partStars(s,q));
+  arr[run.p]=Math.max(prev,stars);
+  S.parts[s.id]=arr;
+  var all=arr.every(function(x){return x>0});
+  if(all)S.done[s.id]=Math.max(1,Math.floor(arr.reduce(function(a,b){return a+b},0)/np));
+  run.stars=stars;run.improved=stars>prev;run.surahDone=all;run.firstSurah=all&&!wasDone;
+  save();
+  view="done";render();window.scrollTo(0,0);confetti();tone("win");
+}
+function renderDone(){
+  var s=run.s,total=SURAHS.length,done=doneCount(),np=s.parts.length;
+  var nextP=run.p+1<np?run.p+1:-1;
+  var nextI=run.i+1<total?run.i+1:-1;
+  var title,body,head="";
+  if(run.surahDone){
+    title='Masyaallah, '+esc(S.name)+'!';
+    body='<p>Kamu berhasil menyelesaikan surah <b>'+s.nama+'</b>.</p>';
+    head=run.firstSurah
+      ? '<div class="levelup">'+(done>=total?"Tamat! Gelar: "+titleFor(done):"Naik ke Level "+(done+1)+" · "+titleFor(done))+'</div>'
+      : (run.improved?'<div class="levelup">Bintangmu bertambah!</div>':'<p class="hint">Hafalanmu makin kuat.</p>');
+  }else{
+    var left=0;for(var q=0;q<np;q++)if(!partStars(s,q))left++;
+    title='Bagian '+(run.p+1)+' selesai!';
+    body='<p>Surah <b>'+s.nama+'</b> tinggal '+left+' bagian lagi.</p>';
+    head=run.improved?'<div class="levelup">Bintangmu bertambah!</div>':"";
+  }
+  var btns="";
+  if(!run.surahDone&&nextP>=0)btns+='<button class="btn sun" data-act="play-part" data-i="'+run.i+'" data-p="'+nextP+'">Lanjut: bagian '+(nextP+1)+' →</button>';
+  else if(!run.surahDone){var fo=firstOpenPart(s);btns+='<button class="btn sun" data-act="play-part" data-i="'+run.i+'" data-p="'+fo+'">Lanjut: bagian '+(fo+1)+' →</button>'}
+  else if(nextI>=0)btns+='<button class="btn sun" data-act="open-surah" data-i="'+nextI+'">Lanjut: '+SURAHS[nextI].nama+' →</button>';
+  if(np>1)btns+='<button class="btn ghost" data-act="surah-list" data-i="'+run.i+'">Daftar bagian</button>';
+  btns+='<button class="btn ghost" data-act="home">Ke peta</button>';
+  app.innerHTML='<section class="card done"><div class="big" aria-hidden="true">🎉</div>'+
+    '<h2>'+title+'</h2>'+body+
+    '<div class="stars" aria-label="'+run.stars+' dari 3 bintang">'+starsHtml(run.stars)+'</div>'+head+
+    '<div class="row">'+btns+'</div></section>';
+}
+
+/* ---------- Actions ---------- */
+function startGame(){
+  var v=($("#nm")||{value:""}).value.trim();
+  if(!v){say("Tulis namamu dulu ya 😊","info");return}
+  S.name=v;save();view="home";render();window.scrollTo(0,0);
+}
+function act(a,t){
+  if(run&&run.locked&&/-pick$/.test(a))return;
+  switch(a){
+    case "av":
+      S.avatar=t.dataset.v;save();
+      document.querySelectorAll(".av").forEach(function(b){var on=b.dataset.v===S.avatar;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});
+      break;
+    case "start":startGame();break;
+    case "home":view="home";run=null;pickI=null;render();window.scrollTo(0,0);break;
+    case "open-surah":openSurah(+t.dataset.i);break;
+    case "play-part":playPart(+t.dataset.i,+t.dataset.p);break;
+    case "surah-list":pickI=+t.dataset.i;view="surah";run=null;render();window.scrollTo(0,0);break;
+    case "continue":
+      var ci=SURAHS.findIndex(function(s){return !S.done[s.id]});
+      if(ci>=0)playPart(ci,firstOpenPart(SURAHS[ci]));
+      break;
+    case "locked":say("Selesaikan surah sebelumnya dulu ya 🔒","info");break;
+    case "locked-part":say("Selesaikan bagian sebelumnya dulu ya 🔒","info");break;
+    case "prev":run.learnIdx=Math.max(0,run.learnIdx-1);paintStage();break;
+    case "next":
+      if(run.learnIdx<run.v.length-1)run.learnIdx++;else run.viewAll=true;
+      paintStage();break;
+    case "one":run.viewAll=false;run.learnIdx=0;paintStage();break;
+    case "all":run.viewAll=true;paintStage();break;
+    case "go1":enterStage(1);break;
+    case "bridge-pick":bridgePick(t);break;
+    case "door-pick":doorPick(t);break;
+    case "gate-pick":gatePick(t);break;
+    case "peek":t.classList.toggle("show");break;
+    case "retry":run.hearts=3;run.learnIdx=0;run.viewAll=false;enterStage(0);break;
+    case "finish":completeLevel();break;
+    case "reset":
+      if(!resetArmed){
+        resetArmed=true;t.textContent="Yakin? Ketuk lagi untuk menghapus";
+        setTimeout(function(){resetArmed=false;if(t.isConnected)t.textContent="Hapus semua progres"},4000);
+      }else{resetArmed=false;S.done={};S.parts={};save();view="home";render();say("Progres dihapus","info")}
+      break;
+  }
+}
+app.addEventListener("click",function(e){
+  var t=e.target.closest("[data-act]");
+  if(!t||t.disabled)return;
+  act(t.dataset.act,t);
+});
+app.addEventListener("change",function(e){
+  if(e.target.id==="opt-sound"){S.sound=e.target.checked;save()}
+  if(e.target.id==="opt-seal"){S.seal=e.target.checked;save()}
+  if(e.target.id==="opt-open"){S.openAll=e.target.checked;save();render()}
+});
+app.addEventListener("keydown",function(e){
+  if(e.target.id==="nm"&&e.key==="Enter")startGame();
+});
+
+render();
+})();
+</script>
+
+</body></html>
